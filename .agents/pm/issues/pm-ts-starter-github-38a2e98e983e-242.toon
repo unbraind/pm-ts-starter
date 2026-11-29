@@ -1,0 +1,21 @@
+id: pm-ts-starter-github-38a2e98e983e-242
+title: Bound the runner time for Dependabot auto-merge automation
+description: "GH issue #242: https://github.com/unbraind/pm-ts-starter/issues/242 · author @unbraind · created 2026-11-29T10:16:38Z · updated 2026-11-29T10:16:38Z"
+type: Issue
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-ts-starter#242","github_author:unbraind"
+created_at: "2026-11-29T10:16:38Z"
+updated_at: "2026-11-29T10:17:30.509Z"
+author: pm-github
+github_close_reason: ""
+github_closed_at: ""
+github_created_at: "2026-11-29T10:16:38Z"
+github_link_only: false
+github_number: 242
+github_release: ""
+github_state: open
+github_state_reason: unspecified
+github_updated_at: "2026-11-29T10:16:38Z"
+github_url: "https://github.com/unbraind/pm-ts-starter/issues/242"
+body: "The `enable-auto-merge` job in `.github/workflows/dependabot-auto-merge.yml` allocates an Ubuntu runner without setting `timeout-minutes`. A stalled metadata request or GitHub CLI invocation can therefore retain the runner for the Actions default of 360 minutes. A recent successful job took six seconds. [Run 46243891049](https://github.com/unbraind/pm-ts-starter/actions/runs/46243891049)\n\nSet a short, explicit job timeout and add a workflow contract test that fails if the bound is removed. This is dependency-update automation, separate from the quick and deep test workflows in #204."

@@ -38,6 +38,13 @@ per-ref cancellation. The local `pm-local` pool is the default;
 runners use their persistent npm cache and preinstalled Bun; hosted fallback
 uses setup-node caching and setup-bun. Every deep job logs `bun --version`.
 
+The Bun release gate runs the SDK contract cases through Node's test runner.
+Each compiler case can run synchronous child processes for minutes. The shared
+test harness gives the reporter an event-loop turn before each case so completed
+results appear while the suite is running. In the original incident, both Bun
+retries reported 32 more passing cases after the apparent last line and exited
+successfully. [CI run 42590449630, attempt 2](https://github.com/unbraind/pm-ts-starter/actions/runs/42590449630/attempts/2)
+
 `PM_TEST_DEPTH` defaults to full. Quick uses an identical deterministic prefix,
 one tenth rounded up with at least 25 cases (capped at the original size).
 The 200-graph property uses the first 25 graphs in quick, retaining original

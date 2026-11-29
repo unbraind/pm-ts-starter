@@ -9,7 +9,8 @@ import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { devNull, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { after, type TestContext } from "node:test";
+import { after, beforeEach, type TestContext } from "node:test";
+import { setImmediate as nextTurn } from "node:timers/promises";
 import { createExtensionTestHarness } from "@unbrained/pm-cli/sdk/testing";
 import { INSTALL_TIMEOUT_MS, testCompiler, directApiDiagnostics } from "./dependency-fixtures.ts";
 import { testTimeout } from "./support/depth.ts";
@@ -19,6 +20,10 @@ import { checkSdkContracts as compileSdkContracts, SdkContractRefusal, type SdkC
 // Bun runs a preload script before every -e program and entry, and it may write to stdout; this suite parses Bun's
 // stdout as JSON in several places, so no child process inherits one.
 delete process.env.BUN_INSPECT_PRELOAD;
+
+// The next synchronous compiler matrix can occupy the worker for minutes.
+// Let node:test deliver the preceding case's result to its reporter first.
+beforeEach(() => nextTurn());
 
 export const repo = resolve(import.meta.dirname, "..");
 export const sdk = join(repo, "node_modules/@unbrained/pm-cli");
