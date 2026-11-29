@@ -39,9 +39,11 @@ runners use their persistent npm cache and preinstalled Bun; hosted fallback
 uses setup-node caching and setup-bun. Every deep job logs `bun --version`.
 
 The Bun release gate runs the SDK contract cases through Node's test runner.
-Each compiler case can run synchronous child processes for minutes. The shared
-test harness gives the reporter an event-loop turn before each case so completed
-results appear while the suite is running. In the original incident, both Bun
+Each compiler case can run synchronous child processes for minutes. The SDK
+contract harness imports `test/helpers/compiler-reporting.ts` to give the
+reporter an event-loop turn before each case. Standalone test invocations can
+use `node --import ./test/helpers/compiler-reporting.ts --test <file>` to
+enable the same setup. In the original incident, both Bun
 retries reported 32 more passing cases after the apparent last line and exited
 successfully. [CI run 42590449630, attempt 2](https://github.com/unbraind/pm-ts-starter/actions/runs/42590449630/attempts/2)
 
