@@ -6,9 +6,9 @@ status: open
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#204","github_author:unbraind"
 created_at: "2026-11-09T11:55:55Z"
-updated_at: "2026-11-18T13:00:39.426Z"
+updated_at: "2026-11-29T13:13:37.658Z"
 author: pm-github
-comments[63]{created_at,author,text}:
+comments[71]{created_at,author,text}:
   "2026-11-15T13:43:47.071Z",codex-sol,"Fleet CI v2; companion pm-cli-website-dyhg. Reuse the existing hung Bun gate item. Preserve required test (22) and test (26), generated-package acceptance, committed build-output checks, strict tracker health, privacy and release verifiers. Split quick hosted PR gates from exhaustive local deep gates; add bounded jobs and deterministic test depth. No release workflow or verifier changes."
   "2026-11-15T13:47:57.883Z",codex-sol,"Latest successful main run 43691008662: Node 22 npm/Bun gates 59m04s/58m43s; Node 26 75m10s/76m10s. gh run view --log returned empty; individual jobs API log supplied timings: seeded property 693.34s, discovery 636.63s, compiler matrix 505.66s, packed acceptance 269.96s. Quick retains deterministic prefixes and unchanged coverage thresholds; full remains deep. Generated projects inherit adapted workflows and the helper and now execute their own release gate under both installed graphs. Bun project paths are accepted; bunx is a separate local-bin smoke. The historical Bun handle leak is contained, not diagnosed as fixed."
   "2026-11-15T13:50:43.690Z",codex-sol,"Deep uses four Node/runtime matrix legs, each with a fresh installer graph and its own 120-minute ceiling. This preserves all four full gates without stacking the measured 75-minute npm and 76-minute Bun gates in one 120-minute job. No coverage/source threshold changes."
@@ -72,7 +72,15 @@ comments[63]{created_at,author,text}:
   "2026-11-17T23:53:47.826Z",codex-sol,Round BL started from the refreshed PR branch. Verifying review claims and adding focused regression coverage before running repository gates.
   "2026-11-17T23:58:46.397Z",codex-sol,Round BL verified PRRT_kwDOSZpwFM64shAz. Quick shards run the build on Node 22. The separate Node 26 release gate compares the regenerated dist tree with tracked output. The table and a workflow-backed regression now distinguish these guarantees.
   "2026-11-18T00:01:41.119Z",codex-sol,"PRRT_kwDOSZpwFM64shAz is fixed by 276e6cc. The workflow-backed fixture confirms build-only Node 22 shards and the Node 26 committed-dist comparison. The two CI contract suites passed 14 tests. Build-test compilation, typecheck, lint and changelog:check passed. The changelog generator produced identical bytes."
-files[39]:
+  "2026-11-29T10:11:55.150Z",codex-agent,"Investigating both attempts of CI run 42590449630. The cancelled Bun steps were active for 49 and 43 minutes. On the same commit the diagnostic line preceded 34 and 39 minutes of quiet on successful Bun retries, then many more tests passed. Current root and template quick and deep jobs already declare timeouts. Reproducing the diagnostic and synchronous test reporting before editing."
+  "2026-11-29T10:18:28.995Z",codex-agent,"On the successful Bun retry, 32 later tests were reported together on each Node line. Their own measured durations total 33.90 and 39.49 minutes, accounting for the silence. A two-case reporter handshake independently reproduced the stall on Node 22.23.4 and 26.13.0. Running the real diagnostic and following overlap case through Bun exited normally on both (2/2 each, 75.4 s and 52.7 s). A shared beforeEach yields one event-loop turn for reporting. Dependabot auto-merge automation is separately tracked in #242."
+  "2026-11-29T10:23:01.815Z",codex-agent,"Behavioral revert proof in a disposable checkout: restoring only the old SDK harness while keeping the new test caused the reporter acknowledgment to stall and the fixture to be killed (1 failing test). With the fix restored, adding a referenced interval after the final assertion produced the distinct retained-handle failure (1 failing test). Clean controls ran via bun run node on Node 22.23.4 and 26.13.0, 2/2 per line, natural exit. Removing timeout-minutes from each of 11 root/template quick, deep and CodeQL jobs individually failed at the named job (11/11), and the restored YAML passed. No workflow ceiling needed changing on main."
+  "2026-11-29T10:23:45.571Z",codex-agent,"Local TypeScript source and test compilation and lint passed. The linked targeted command ran through pm test --only-last --run --progress against a scratch tracker using the package workspace: 19 tests passed, including the workflow budgets, identity and absolute-path audits, reporter handshake and natural exit."
+  "2026-11-29T11:45:16.591Z",codex-agent,"The complete quick-depth run of all five SDK contract files and the SDK cache/reporter file passed: 48/48, zero failures, cancellations or skips, 5371.2 s on the shared host. Covered 18 compiler-matrix verdicts, 36 discovery comparisons and 25 dependency graphs with 188 edges. The 19-test workflow, identity/privacy and harness group also passed. Typecheck, test compilation, lint and pm validate passed. Full release and coverage gates are delegated to CI."
+  "2026-11-29T12:11:56.228Z",codex-agent,Review thread PRRT_kwDOSZpwFM69NyQB is valid. A standalone two-case reporter handshake fails on Node 22.23.4 and 26.13.0 before the fix. The general rule is that every test worker running synchronous compiler cases must register the reporter yield independently of SDK fixture loading. This round centralizes the hook and tests both entry paths inside the existing PR paths. Standalone SDK files outside this PR are follow-up candidates under the orchestrator scope restriction.
+  "2026-11-29T12:14:19.041Z",codex-agent,"Review revert proof for PRRT_kwDOSZpwFM69NyQB: three synchronous fixture cases require a TAP acknowledgment at each boundary. Removing the shared yield failed both fixture modes (2 failures). Removing just the SDK support import failed the contract mode (1 failure); removing just the standalone preload failed the standalone mode (1 failure). A timer in the fixture after its cases also failed both natural-exit checks. Restored tests passed. The bare node --test probe failed without setup and passed with --import on both Node 22.23.4 and 26.13.0. Bun-launched focused cache and reporter tests passed 3/3 on each line. The pm-linked cache, workflow and identity/privacy group passed 20/20."
+  "2026-11-29T13:13:30.264Z",codex-agent,"Review round complete on the existing PR paths. The quick-depth serial run of all five SDK contract files and the cache/reporter file passed 49/49 with zero failures, skips or cancellations. Typecheck, test compilation, lint, tracker validation and the linked 20-test group passed. The in-scope SDK harness loads the standalone-ready reporter setup. The concrete remaining caller from review is test/sdk-cache.test.ts, which is outside the PR path allowlist. No scope expansion or workflow dispatch was made."
+files[40]:
   - path: .github/workflows/ci-deep.yml
     scope: project
   - path: .github/workflows/ci.yml
@@ -120,6 +128,8 @@ files[39]:
     scope: project
   - path: test/depth.test.ts
     scope: project
+  - path: test/helpers/compiler-reporting.ts
+    scope: project
   - path: test/rehearsal.test.ts
     scope: project
   - path: test/release-workflow.test.ts
@@ -152,7 +162,7 @@ files[39]:
     scope: project
   - path: test/support/depth.ts
     scope: project
-tests[39]:
+tests[42]:
   - command: "npm run typecheck && npm run build:test && npm run lint"
     scope: project
     timeout_seconds: 240
@@ -447,6 +457,30 @@ tests[39]:
       created_at: "2026-11-17T23:58:53.923Z"
       source_kind: local_mutation
       source_ref: ci/quick-pr-tier-deep-local-tier
+  - command: PM_TEST_DEPTH=quick PM_TEST_TIME_SCALE=3 node --test --test-reporter=spec --test-concurrency=1 test/sdk-contracts-a.test.ts test/sdk-contracts-b.test.ts test/sdk-contracts-c.test.ts test/sdk-contracts-d.test.ts test/sdk-contracts-e.test.ts test/sdk-published-cache.test.ts
+    scope: project
+    timeout_seconds: 7200
+    provenance:
+      author: codex-agent
+      created_at: "2026-11-29T10:19:51.535Z"
+      source_kind: local_mutation
+      source_ref: fix/bun-release-gate-exits-and-job-timeouts
+  - command: PM_TEST_DEPTH=quick node --test --test-concurrency=1 test/ci-tiers.test.ts test/identity-audit.test.ts test/sdk-published-cache.test.ts
+    scope: project
+    timeout_seconds: 900
+    provenance:
+      author: codex-agent
+      created_at: "2026-11-29T10:20:10.415Z"
+      source_kind: local_mutation
+      source_ref: fix/bun-release-gate-exits-and-job-timeouts
+  - command: PM_TEST_DEPTH=quick node --test --test-concurrency=1 test/sdk-published-cache.test.ts test/ci-tiers.test.ts test/identity-audit.test.ts
+    scope: project
+    timeout_seconds: 900
+    provenance:
+      author: codex-agent
+      created_at: "2026-11-29T12:13:26.590Z"
+      source_kind: local_mutation
+      source_ref: fix/bun-release-gate-exits-and-job-timeouts
 docs[5]{path,scope}:
   .github/workflows/ci.yml,project
   CHANGELOG.md,project

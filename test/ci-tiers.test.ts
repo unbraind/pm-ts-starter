@@ -69,6 +69,19 @@ test("coverage shard docs describe Node major compatibility", () => {
 
 const ci = workflow(".github/workflows/ci.yml");
 
+test("every CI job has a positive integer timeout in the repository and starter template", () => {
+  for (const prefix of ["", "templates/backend/"]) {
+    for (const [name, ceiling] of [["ci.yml", 22], ["ci-deep.yml", 120], ["codeql.yml", 30]] as const) {
+      const path = prefix + ".github/workflows/" + name;
+      for (const [id, job] of Object.entries(workflow(path).jobs)) {
+        const minutes = job["timeout-minutes"];
+        assert.ok(Number.isInteger(minutes) && minutes > 0 && minutes <= ceiling,
+          `${path} job ${id} must set timeout-minutes between 1 and ${ceiling}`);
+      }
+    }
+  }
+});
+
 test("the CI tier table distinguishes shard builds from committed output checks", () => {
   const docs = readFileSync(new URL("../docs/ci-tiers.md", import.meta.url), "utf8");
   const check = "Build and verify committed output is current";

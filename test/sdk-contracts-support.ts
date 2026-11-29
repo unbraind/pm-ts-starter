@@ -15,6 +15,7 @@ import { INSTALL_TIMEOUT_MS, testCompiler, directApiDiagnostics } from "./depend
 import { testTimeout } from "./support/depth.ts";
 import extension from "../index.ts";
 import { checkSdkContracts as compileSdkContracts, SdkContractRefusal, type SdkContractOptions, type SdkContractMatrix } from "../sdk-contracts.ts";
+import "./helpers/compiler-reporting.ts";
 
 // Bun runs a preload script before every -e program and entry, and it may write to stdout; this suite parses Bun's
 // stdout as JSON in several places, so no child process inherits one.
