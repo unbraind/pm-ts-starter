@@ -6,6 +6,11 @@
 
 - Bun release gate hangs after its last test and CI jobs have no timeout (two runners held for 2+ hours) ([pm-ts-starter-github-38a2e98e983e-204](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-204.toon))
 
+### Dependencies
+
+- Bump the dependencies group across 1 directory with 2 updates ([#248](https://github.com/unbraind/pm-ts-starter/pull/248))
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#245](https://github.com/unbraind/pm-ts-starter/pull/245))
+
 ## 2026.11.27 - 2026-11-27
 
 No changes.
