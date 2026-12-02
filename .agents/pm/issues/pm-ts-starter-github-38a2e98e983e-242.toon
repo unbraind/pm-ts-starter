@@ -6,8 +6,22 @@ status: open
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#242","github_author:unbraind"
 created_at: "2026-11-29T10:16:38Z"
-updated_at: "2026-12-01T22:35:52.642Z"
+updated_at: "2026-12-02T04:28:22.365Z"
 author: pm-github
+comments[4]{created_at,author,text}:
+  "2026-12-02T04:25:50.582Z",codex-sol,"Review of PR #247 found two valid gaps: the test allowed the merge step guard to be removed or broadened, and the fleet rollout used a subjective timeout criterion. The starting head had no failed checks. Keep the existing workflow policy and pin both contracts with focused regressions."
+  "2026-12-02T04:25:51.947Z",codex-sol,"Replay from efd0aad after merging main: the linked successful job took six seconds. The original regression failed with the five-minute job timeout removed and also caught an inserted gh pr checks --watch loop. The original round recorded 48 of 48 named tests and a clean production audit. The 35 other direct copies remain tracked in pm-ts-starter-im1i and unbraind/pm-github#329. The main history was preserved byte for byte before replaying the evidence."
+  "2026-12-02T04:28:18.756Z",codex-sol,"PRRT_kwDOSZpwFM694zhJ. In a disposable copy, the previous test passed with the merge-step if removed and with semver-major added. The strengthened handoff test failed with one assertion and exit 1 for each mutation. Restoring the guard passed all 16 tests in test/ci-tiers.test.ts. The guarded rule allows pm-toolchain, semver-minor and semver-patch."
+  "2026-12-02T04:28:22.365Z",codex-sol,"The pinned pm test runner executed only node --test --test-concurrency=1 test/ci-tiers.test.ts and passed 16 of 16. The dist build matched the tracked output. Test typechecking, lint, production audit and strict tracker storage checks passed. The automatically generated merge receipt referred to the superseded auto-merge result. The CLI refused reconciliation without staged evidence and wrote no audit entry. The receipt was retained outside the active tracker after taking main history and replaying the intended changes."
+files[2]{path,scope}:
+  .github/workflows/dependabot-auto-merge.yml,project
+  test/ci-tiers.test.ts,project
+tests[2]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-concurrency=1 test/ci-tiers.test.ts test/verify-release-changelog-date.test.ts test/verify-release-publish-attestation.test.ts,project,codex-sol,"2026-12-02T04:25:58.839Z",local_mutation,fix/bound-dependabot-automerge-runtime
+  node --test --test-concurrency=1 test/ci-tiers.test.ts,project,codex-sol,"2026-12-02T04:26:00.052Z",local_mutation,fix/bound-dependabot-automerge-runtime
+docs[2]{path,scope,note}:
+  .github/dependabot.yml,project,Dependency update groups consumed by the auto-merge workflow
+  docs/ci-tiers.md,project,Repository CI job ceilings and verification scope
 github_close_reason: ""
 github_closed_at: ""
 github_created_at: "2026-11-29T10:16:38Z"

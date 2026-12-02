@@ -97,6 +97,16 @@ test("Dependabot auto-merge hands off to GitHub without waiting for checks on th
     "dependabot/fetch-metadata",
     'gh pr merge --auto --squash "$PR_URL"',
   ]);
+  assert.equal(steps[1].if, [
+    "steps.metadata.outputs.dependency-group == 'pm-toolchain'",
+    "steps.metadata.outputs.update-type == 'version-update:semver-minor'",
+    "steps.metadata.outputs.update-type == 'version-update:semver-patch'",
+  ].join(" || "), "the merge step must preserve the Dependabot eligibility rule");
+});
+
+test("the fleet Dependabot rollout specifies an explicit five-minute timeout ceiling", () => {
+  const task = readFileSync(new URL("../.agents/pm/tasks/pm-ts-starter-im1i.toon", import.meta.url), "utf8");
+  assert.match(task, /^acceptance_criteria: .*every direct runner job.*at most five minutes.*one-shot handoff/m);
 });
 
 test("the CI tier table distinguishes shard builds from committed output checks", () => {
