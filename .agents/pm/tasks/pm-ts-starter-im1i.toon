@@ -1,0 +1,21 @@
+id: pm-ts-starter-im1i
+title: Bound runner time in direct fleet Dependabot auto-merge workflows
+description: Follow-up to #242. The 35 other public fleet copies inspected on their default branches still allocate a runner without a job timeout. The GitHub issue lists the repositories and the rollout contract.
+type: Task
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-github#329",maintenance
+created_at: "2026-12-01T05:31:53.086Z"
+updated_at: "2026-12-02T04:28:20.702Z"
+author: codex-agent
+acceptance_criteria: Require every direct runner job to set an explicit timeout of at most five minutes and verify the one-shot handoff with workflow contracts.
+comments[1]{created_at,author,text}:
+  "2026-12-02T04:28:20.701Z",codex-sol,"PRRT_kwDOSZpwFM694zhW. The criterion requires an explicit timeout of at most five minutes on every direct runner job and verification of the one-shot handoff. Reverting only acceptance_criteria to the original short-timeout wording in a disposable copy failed the fleet rollout assertion in test/ci-tiers.test.ts (one failure, exit 1). Restoring the five-minute criterion passed all 16 tests."
+files[1]{path,scope}:
+  test/ci-tiers.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-concurrency=1 test/ci-tiers.test.ts,project,codex-sol,"2026-12-02T04:26:06.238Z",local_mutation,fix/bound-dependabot-automerge-runtime
+docs[1]{path,scope,note}:
+  .github/workflows/dependabot-auto-merge.yml,project,Reference five-minute job timeout and one-shot handoff
+github_url: "https://github.com/unbraind/pm-github/issues/329"
+body: ""

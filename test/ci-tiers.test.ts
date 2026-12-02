@@ -82,6 +82,33 @@ test("every CI job has a positive integer timeout in the repository and starter 
   }
 });
 
+test("Dependabot auto-merge has a positive job timeout of at most five minutes", () => {
+  const { jobs } = workflow(".github/workflows/dependabot-auto-merge.yml");
+  const minutes = jobs["enable-auto-merge"]["timeout-minutes"];
+  assert.ok(Number.isInteger(minutes) && minutes > 0 && minutes <= 5,
+    "enable-auto-merge must set timeout-minutes between 1 and 5");
+});
+
+test("Dependabot auto-merge hands off to GitHub without waiting for checks on the runner", () => {
+  const { jobs } = workflow(".github/workflows/dependabot-auto-merge.yml");
+  assert.deepEqual(Object.keys(jobs), ["enable-auto-merge"]);
+  const { steps } = jobs["enable-auto-merge"];
+  assert.deepEqual(steps.map(step => step.run ?? step.uses?.split("@")[0]), [
+    "dependabot/fetch-metadata",
+    'gh pr merge --auto --squash "$PR_URL"',
+  ]);
+  assert.equal(steps[1].if, [
+    "steps.metadata.outputs.dependency-group == 'pm-toolchain'",
+    "steps.metadata.outputs.update-type == 'version-update:semver-minor'",
+    "steps.metadata.outputs.update-type == 'version-update:semver-patch'",
+  ].join(" || "), "the merge step must preserve the Dependabot eligibility rule");
+});
+
+test("the fleet Dependabot rollout specifies an explicit five-minute timeout ceiling", () => {
+  const task = readFileSync(new URL("../.agents/pm/tasks/pm-ts-starter-im1i.toon", import.meta.url), "utf8");
+  assert.match(task, /^acceptance_criteria: .*every direct runner job.*at most five minutes.*one-shot handoff/m);
+});
+
 test("the CI tier table distinguishes shard builds from committed output checks", () => {
   const docs = readFileSync(new URL("../docs/ci-tiers.md", import.meta.url), "utf8");
   const check = "Build and verify committed output is current";
