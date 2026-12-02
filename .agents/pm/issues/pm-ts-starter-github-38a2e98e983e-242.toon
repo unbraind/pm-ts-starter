@@ -1,26 +1,13 @@
 id: pm-ts-starter-github-38a2e98e983e-242
 title: Bound the runner time for Dependabot auto-merge automation
-description: "GH issue #242: https://github.com/unbraind/pm-ts-starter/issues/242 · author @unbraind · created 2026-11-29T10:16:38Z · updated 2026-11-29T10:16:38Z"
+description: "GH issue #242: https://github.com/unbraind/pm-ts-starter/issues/242 · author @unbraind · created 2026-11-29T10:16:38Z · updated 2026-12-01T05:35:03Z"
 type: Issue
 status: open
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#242","github_author:unbraind"
 created_at: "2026-11-29T10:16:38Z"
-updated_at: "2026-12-01T05:33:04.089Z"
+updated_at: "2026-12-01T22:35:52.642Z"
 author: pm-github
-comments[4]{created_at,author,text}:
-  "2026-12-01T05:29:55.883Z",codex-agent,"The linked GitHub Actions run completed the metadata and auto-merge job in six seconds. The current workflow allocates Ubuntu with no job timeout, so a stalled step can retain it for the Actions default of 360 minutes. Reproduce with the regression contract against the original YAML, then cap the job at five minutes. GitHub already handles the wait for required checks after the one-shot auto-merge request."
-  "2026-12-01T05:30:23.922Z",codex-agent,"Reproduced before changing the workflow: the focused Dependabot contract ran two tests against the original YAML. The timeout assertion failed with the missing job timeout and the one-shot handoff assertion passed. The root workflow is the only copy in this package, and the shipped backend template and npm/Bun package surfaces contain no copy."
-  "2026-12-01T05:32:47.513Z",codex-agent,"Revert proof in a disposable copy using node --test --test-concurrency=1 --test-name-pattern=Dependabot auto-merge test/ci-tiers.test.ts. Replacing the fixed YAML with the original failed only the timeout contract (1 passed, 1 failed). With the timeout retained, inserting gh pr checks --watch failed only the one-shot handoff contract (1 passed, 1 failed). Restoring the fixed workflow passed both contracts. No live merge or workflow run was triggered for these checks."
-  "2026-12-01T05:32:52.846Z",codex-agent,"Targeted gates: npm run typecheck, npm run build:test and npm run lint passed. The three named workflow-related test files passed 48/48 directly and through the pinned pm test runner. The production dependency audit reported zero vulnerabilities. The 35 external workflow copies have a single follow-up at https://github.com/unbraind/pm-github/issues/329, mirrored as pm-ts-starter-im1i. CI owns coverage and the release gates."
-files[2]{path,scope}:
-  .github/workflows/dependabot-auto-merge.yml,project
-  test/ci-tiers.test.ts,project
-tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
-  node --test --test-concurrency=1 test/ci-tiers.test.ts test/verify-release-changelog-date.test.ts test/verify-release-publish-attestation.test.ts,project,codex-agent,"2026-12-01T05:31:26.754Z",local_mutation,fix/bound-dependabot-automerge-runtime
-docs[2]{path,scope,note}:
-  .github/dependabot.yml,project,Dependency update groups consumed by the auto-merge workflow
-  docs/ci-tiers.md,project,Repository CI job ceilings and verification scope
 github_close_reason: ""
 github_closed_at: ""
 github_created_at: "2026-11-29T10:16:38Z"
@@ -29,6 +16,6 @@ github_number: 242
 github_release: ""
 github_state: open
 github_state_reason: unspecified
-github_updated_at: "2026-11-29T10:16:38Z"
+github_updated_at: "2026-12-01T05:35:03Z"
 github_url: "https://github.com/unbraind/pm-ts-starter/issues/242"
 body: "The `enable-auto-merge` job in `.github/workflows/dependabot-auto-merge.yml` allocates an Ubuntu runner without setting `timeout-minutes`. A stalled metadata request or GitHub CLI invocation can therefore retain the runner for the Actions default of 360 minutes. A recent successful job took six seconds. [Run 46243891049](https://github.com/unbraind/pm-ts-starter/actions/runs/46243891049)\n\nSet a short, explicit job timeout and add a workflow contract test that fails if the bound is removed. This is dependency-update automation, separate from the quick and deep test workflows in #204."
