@@ -1,12 +1,14 @@
 id: pm-ts-starter-github-38a2e98e983e-242
 title: Bound the runner time for Dependabot auto-merge automation
-description: "GH issue #242: https://github.com/unbraind/pm-ts-starter/issues/242 · author @unbraind · created 2026-11-29T10:16:38Z · updated 2026-12-01T05:35:03Z"
+description: "GH issue #242: https://github.com/unbraind/pm-ts-starter/issues/242 · author @unbraind · state reason completed · created 2026-11-29T10:16:38Z · updated 2026-12-02T05:21:07Z"
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#242","github_author:unbraind"
 created_at: "2026-11-29T10:16:38Z"
-updated_at: "2026-12-02T04:28:22.365Z"
+updated_at: "2026-12-03T03:47:17.696Z"
+closed_at: "2026-12-02T05:21:07Z"
+completed_at: "2026-12-02T05:21:07Z"
 author: pm-github
 comments[4]{created_at,author,text}:
   "2026-12-02T04:25:50.582Z",codex-sol,"Review of PR #247 found two valid gaps: the test allowed the merge step guard to be removed or broadened, and the fleet rollout used a subjective timeout criterion. The starting head had no failed checks. Keep the existing workflow policy and pin both contracts with focused regressions."
@@ -22,14 +24,15 @@ tests[2]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
 docs[2]{path,scope,note}:
   .github/dependabot.yml,project,Dependency update groups consumed by the auto-merge workflow
   docs/ci-tiers.md,project,Repository CI job ceilings and verification scope
-github_close_reason: ""
-github_closed_at: ""
+close_reason: "Closed on GitHub as completed on 2026-12-02T05:21:07Z; closing PR https://github.com/unbraind/pm-ts-starter/pull/247 (\"Bound Dependabot auto-merge runner time\")"
+github_close_reason: "Closed on GitHub as completed on 2026-12-02T05:21:07Z; closing PR https://github.com/unbraind/pm-ts-starter/pull/247 (\"Bound Dependabot auto-merge runner time\")"
+github_closed_at: "2026-12-02T05:21:07Z"
 github_created_at: "2026-11-29T10:16:38Z"
 github_link_only: false
 github_number: 242
 github_release: ""
-github_state: open
-github_state_reason: unspecified
-github_updated_at: "2026-12-01T05:35:03Z"
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-02T05:21:07Z"
 github_url: "https://github.com/unbraind/pm-ts-starter/issues/242"
 body: "The `enable-auto-merge` job in `.github/workflows/dependabot-auto-merge.yml` allocates an Ubuntu runner without setting `timeout-minutes`. A stalled metadata request or GitHub CLI invocation can therefore retain the runner for the Actions default of 360 minutes. A recent successful job took six seconds. [Run 46243891049](https://github.com/unbraind/pm-ts-starter/actions/runs/46243891049)\n\nSet a short, explicit job timeout and add a workflow contract test that fails if the bound is removed. This is dependency-update automation, separate from the quick and deep test workflows in #204."
