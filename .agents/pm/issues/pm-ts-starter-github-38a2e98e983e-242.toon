@@ -6,10 +6,11 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#242","github_author:unbraind"
 created_at: "2026-11-29T10:16:38Z"
-updated_at: "2026-12-03T03:47:17.696Z"
+updated_at: "2026-12-05T13:19:08.187Z"
 closed_at: "2026-12-02T05:21:07Z"
 completed_at: "2026-12-02T05:21:07Z"
 author: pm-github
+release: v2026.12.04
 comments[4]{created_at,author,text}:
   "2026-12-02T04:25:50.582Z",codex-sol,"Review of PR #247 found two valid gaps: the test allowed the merge step guard to be removed or broadened, and the fleet rollout used a subjective timeout criterion. The starting head had no failed checks. Keep the existing workflow policy and pin both contracts with focused regressions."
   "2026-12-02T04:25:51.947Z",codex-sol,"Replay from efd0aad after merging main: the linked successful job took six seconds. The original regression failed with the five-minute job timeout removed and also caught an inserted gh pr checks --watch loop. The original round recorded 48 of 48 named tests and a clean production audit. The 35 other direct copies remain tracked in pm-ts-starter-im1i and unbraind/pm-github#329. The main history was preserved byte for byte before replaying the evidence."
@@ -30,7 +31,7 @@ github_closed_at: "2026-12-02T05:21:07Z"
 github_created_at: "2026-11-29T10:16:38Z"
 github_link_only: false
 github_number: 242
-github_release: ""
+github_release: v2026.12.04
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-12-02T05:21:07Z"

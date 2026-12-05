@@ -6,10 +6,11 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#204","github_author:unbraind"
 created_at: "2026-11-09T11:55:55Z"
-updated_at: "2026-11-30T15:22:47.131Z"
+updated_at: "2026-12-05T13:19:08.026Z"
 closed_at: "2026-11-29T13:50:31Z"
 completed_at: "2026-11-29T13:50:31Z"
 author: pm-github
+release: v2026.12.04
 comments[71]{created_at,author,text}:
   "2026-11-15T13:43:47.071Z",codex-sol,"Fleet CI v2; companion pm-cli-website-dyhg. Reuse the existing hung Bun gate item. Preserve required test (22) and test (26), generated-package acceptance, committed build-output checks, strict tracker health, privacy and release verifiers. Split quick hosted PR gates from exhaustive local deep gates; add bounded jobs and deterministic test depth. No release workflow or verifier changes."
   "2026-11-15T13:47:57.883Z",codex-sol,"Latest successful main run 43691008662: Node 22 npm/Bun gates 59m04s/58m43s; Node 26 75m10s/76m10s. gh run view --log returned empty; individual jobs API log supplied timings: seeded property 693.34s, discovery 636.63s, compiler matrix 505.66s, packed acceptance 269.96s. Quick retains deterministic prefixes and unchanged coverage thresholds; full remains deep. Generated projects inherit adapted workflows and the helper and now execute their own release gate under both installed graphs. Bun project paths are accepted; bunx is a separate local-bin smoke. The historical Bun handle leak is contained, not diagnosed as fixed."
@@ -495,7 +496,7 @@ github_closed_at: "2026-11-29T13:50:31Z"
 github_created_at: "2026-11-09T11:55:55Z"
 github_link_only: false
 github_number: 204
-github_release: ""
+github_release: v2026.12.04
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-11-29T13:50:31Z"
