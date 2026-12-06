@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.6 - 2026-12-06
+
+### Dependencies
+
+- Bump minimatch from 11.0.9 to 11.0.10 ([#258](https://github.com/unbraind/pm-ts-starter/pull/258))
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#257](https://github.com/unbraind/pm-ts-starter/pull/257))
+- Bump the codeql-action group across 1 directory with 2 updates ([#235](https://github.com/unbraind/pm-ts-starter/pull/235))
+
 ## 2026.12.4 - 2026-12-04
 
 ### Fixed
