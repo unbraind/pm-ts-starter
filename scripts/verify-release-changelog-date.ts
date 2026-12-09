@@ -1,14 +1,12 @@
 /**
- * Proves an untagged release's changelog heading comes from the calendar
- * version rather than from the clock, and that every generator invocation in
- * this package asks for that.
+ * Proves an untagged release's changelog heading is independent of the clock.
+ * Every versioned generator invocation must derive the day from the version
+ * or pin a literal calendar day. The reusable release workflow writes the pin
+ * when a pending version's day differs from the release commit day.
  *
- * Why this exists separately from `npm run changelog:check`: that script only
- * exercises the `package.json` invocation. `.github/workflows/release.yml`
- * calls the generator directly. If either side lost `--date-from-version` the
- * two would disagree during a release -- one heading derived from the clock,
- * the other from the version -- and the release would fail on the divergence
- * rather than on the stale date the flag exists to remove.
+ * `npm run changelog:check` only exercises the package script. This verifier
+ * also audits the workflow invocations and runs the generator with each date
+ * policy to confirm the heading it actually emits before a tag exists.
  *
  * The analysis is separated from the I/O so the rules below are executed by the
  * test suite against fixtures rather than only against this repository, which
@@ -20,6 +18,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { tokenizeCommands, type ShellToken } from "pm-ops/shell-scan";
 
 /** Every spelling that tells the generator which version it is rendering.
  *
@@ -33,10 +32,16 @@ export const VERSION_INPUTS = ["--release-version-from-package", "--release-vers
 /** The flag under audit: it makes the no-tag heading version-derived. */
 export const DATE_FLAG = "--date-from-version";
 
+const FALLBACK_DATE_FLAG = "--date-fallback";
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const GENERATOR = /(?:^|\/)(?:pm-changelog|dist\/cli\.js)$/;
+
 /** One generator invocation found in a tracked file. */
 export interface Invocation {
   /** File the invocation was found in. */
   file: string;
+  /** Owning npm script, if the invocation comes from the manifest. */
+  script?: string;
   /** The logical command, with continuations joined and arrays expanded. */
   command: string;
 }
@@ -137,7 +142,17 @@ export function stripComment(command: string): string {
  * @returns The invocations found, in file order.
  */
 export function invocationsIn(source: SourceFile): Invocation[] {
-  const text = joinContinuations(source.text);
+  if (source.file === "package.json" && source.text.trimStart().startsWith("{")) {
+    const { scripts = {} } = JSON.parse(source.text) as { scripts?: Record<string, unknown> };
+    return Object.entries(scripts).flatMap(([script, text]) =>
+      typeof text === "string" ? invocationsInShell(source.file, text, script) : []);
+  }
+  return invocationsInShell(source.file, source.text);
+}
+
+/** Scan shell text after decoding the manifest's JSON quoting. */
+function invocationsInShell(file: string, body: string, script?: string): Invocation[] {
+  const text = joinContinuations(body);
   const arrays = bashArrays(text);
   const found: Invocation[] = [];
   for (const raw of text.split("\n")) {
@@ -159,7 +174,7 @@ export function invocationsIn(source: SourceFile): Invocation[] {
       const segment = stripComment(raw_segment);
       if (!/pm-changelog|dist\/cli\.js/.test(segment)) continue;
       if (!VERSION_INPUTS.some((flag) => segment.includes(flag))) continue;
-      found.push({ file: source.file, command: segment });
+      found.push({ file, script, command: segment });
     }
   }
   return found;
@@ -171,6 +186,61 @@ export interface VerifierResult {
   failures: string[];
   /** Lines describing what was checked, for the operator. */
   notes: string[];
+}
+
+/** Check the UTC calendar round trip without remapping years 0–99 to 1900–1999. */
+function isRealCalendarDay(day: string): boolean {
+  const [year, month, date] = day.split("-").map(Number);
+  const round = new Date(0);
+  round.setUTCFullYear(year, month - 1, date);
+  return round.getUTCFullYear() === year && round.getUTCMonth() === month - 1 && round.getUTCDate() === date;
+}
+
+/** Accept a version-derived day or an explicit, real calendar day on the generator argv. */
+function datePolicyProblem(args: readonly ShellToken[]): string | undefined {
+  let version = false;
+  let pinned = false;
+  for (let index = 0; index < args.length; index += 1) {
+    const { value, unresolved } = args[index];
+    // The generator consumes the next word verbatim for this option, even if it is flag-shaped.
+    if (value === "--pm-arg") {
+      index += 1;
+    } else if (value === DATE_FLAG && !unresolved) {
+      version = true;
+    } else if (value === "--date" || value.startsWith("--date=")) {
+      return "explicit --date overrides the release heading";
+    } else if (value === FALLBACK_DATE_FLAG || value.startsWith(`${FALLBACK_DATE_FLAG}=`)) {
+      const operand = value === FALLBACK_DATE_FLAG ? args[++index] : args[index];
+      const day = value === FALLBACK_DATE_FLAG ? operand?.value : value.slice(FALLBACK_DATE_FLAG.length + 1);
+      if (day === undefined || operand?.unresolved || !ISO_DAY.test(day)) {
+        return `every ${FALLBACK_DATE_FLAG} must pin an explicit YYYY-MM-DD day`;
+      }
+      if (!isRealCalendarDay(day)) {
+        return `a pinned ${FALLBACK_DATE_FLAG} day does not exist on the calendar (${day})`;
+      }
+      pinned = true;
+    }
+  }
+  if (version && pinned) return `mutually exclusive ${DATE_FLAG} and ${FALLBACK_DATE_FLAG}`;
+  if (version || pinned) return undefined;
+  return `a generator invocation carries a version input but not ${DATE_FLAG} or a pinned ${FALLBACK_DATE_FLAG} day`;
+}
+
+/** Inspect date options after the generator word, not substrings in other arguments. */
+function invocationProblems(command: string): string[] {
+  const problems: string[] = [];
+  let found = false;
+  for (const words of tokenizeCommands(command)) {
+    const program = words.findIndex(({ value }) => GENERATOR.test(value));
+    if (program < 0) continue;
+    const args = words.slice(program + 1);
+    if (!args.some(({ value }) => VERSION_INPUTS.some(flag => value === flag || value.startsWith(`${flag}=`)))) continue;
+    found = true;
+    const problem = datePolicyProblem(args);
+    if (problem !== undefined) problems.push(problem);
+  }
+  // The existing scan found a candidate, but it did not resolve to a versioned generator argv.
+  return found ? problems : [datePolicyProblem([])!];
 }
 
 /**
@@ -191,12 +261,10 @@ export function auditInvocations(sources: SourceFile[]): VerifierResult {
   for (const invocation of invocations) {
     const tally = counted.get(invocation.file) ?? { total: 0, unflagged: 0 };
     tally.total += 1;
-    if (!invocation.command.includes(DATE_FLAG)) {
+    for (const problem of invocationProblems(invocation.command)) {
       tally.unflagged += 1;
-      failures.push(
-        `${invocation.file}: a generator invocation carries a version input but not ${DATE_FLAG}: `
-        + invocation.command.trim().slice(0, 160),
-      );
+      const location = invocation.script === undefined ? invocation.file : `${invocation.file} (script ${JSON.stringify(invocation.script)})`;
+      failures.push(`${location}: ${problem}: ${invocation.command.trim().slice(0, 160)}`);
     }
     counted.set(invocation.file, tally);
   }
@@ -206,7 +274,7 @@ export function auditInvocations(sources: SourceFile[]): VerifierResult {
   const notes: string[] = [];
   for (const [file, tally] of counted) {
     if (tally.unflagged > 0) continue;
-    notes.push(`ok - ${file}: ${tally.total} generator invocation(s), each carrying ${DATE_FLAG}`);
+    notes.push(`ok - ${file}: ${tally.total} generator invocation(s), each carrying ${DATE_FLAG} or a pinned ${FALLBACK_DATE_FLAG} day`);
   }
   return { failures, notes };
 }
@@ -344,6 +412,17 @@ export function verify(root: string, today: string): VerifierResult {
   ];
   const behavioural = auditHeadings(probe, today, (flagged) =>
     generateHeading(bin, flagged ? [...common, DATE_FLAG] : common, root));
+
+  // Use a pin distinct from the version and the clock so neither can pass as the pin.
+  const pin = today === "2000-02-29" ? "2004-02-29" : "2000-02-29";
+  const expected = `## ${probe} - ${pin}`;
+  for (const policy of [[FALLBACK_DATE_FLAG, pin], [`${FALLBACK_DATE_FLAG}=${pin}`]]) {
+    const heading = generateHeading(bin, [...common, ...policy], root);
+    const label = policy.join(" ");
+    if (!heading.ok) behavioural.failures.push(`with ${label}, ${heading.text}`);
+    else if (heading.text !== expected) behavioural.failures.push(`with ${label} expected '${expected}', got '${heading.text}'`);
+    else behavioural.notes.push(`ok - with ${label} the heading uses the pinned day: ${heading.text}`);
+  }
 
   return {
     failures: [...statics.failures, ...behavioural.failures],

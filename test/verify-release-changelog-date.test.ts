@@ -53,6 +53,40 @@ test("an invocation naming the pending tag is caught, not skipped", () => {
   assert.match(result.failures[0], /carries a version input but not --date-from-version/);
 });
 
+const datePolicies: ReadonlyArray<readonly [string, RegExp | null]> = [
+  ["--date-fallback 2026-12-09", null],
+  ["--date-fallback=2024-02-29", null],
+  ['--date-fallback "0096-02-29"', null],
+  ["--date-fallback", /must pin an explicit YYYY-MM-DD day/],
+  ["--date-fallback=", /must pin an explicit YYYY-MM-DD day/],
+  ["--date-fallback --stdout", /must pin an explicit YYYY-MM-DD day/],
+  ["--date-fallback 2026-2-9", /must pin an explicit YYYY-MM-DD day/],
+  ['--date-fallback "$RELEASE_DAY"', /must pin an explicit YYYY-MM-DD day/],
+  ["--date-fallback 2026-02-30", /does not exist on the calendar/],
+  ["--date-fallback=1900-02-29", /does not exist on the calendar/],
+  ["--date-fallback=2026-13-01", /does not exist on the calendar/],
+  ["--date-fallback=2026-01-00", /does not exist on the calendar/],
+  [`${DATE_FLAG} --date-fallback`, /must pin an explicit YYYY-MM-DD day/],
+  [`${DATE_FLAG} --date-fallback=2026-12-09`, /mutually exclusive/],
+  [`${DATE_FLAG} --date=2026-12-09`, /explicit --date overrides/],
+  ['--title "Example --date-fallback 2026-12-09 heading"', /not --date-from-version or a pinned/],
+  ["--pm-arg --date-fallback=2026-12-09", /not --date-from-version or a pinned/],
+];
+
+for (const [options, expected] of datePolicies) {
+  test(`versioned manifest hook with ${options} ${expected ? "fails" : "passes"} the date audit`, () => {
+    const text = JSON.stringify({ scripts: { "changelog:full": `pm-changelog --release-version-from-package ${options}` } });
+    const result = auditInvocations([{ file: "package.json", text }]);
+    if (expected) {
+      assert.equal(result.failures.length, 1);
+      assert.match(result.failures[0], expected);
+    } else {
+      assert.deepEqual(result.failures, []);
+      assert.equal(result.notes.length, 1);
+    }
+  });
+}
+
 test("a shared bash options array is expanded into each invocation that uses it", () => {
   // Declared once so the invocations cannot drift, with the effect that the
   // invocation line itself carries almost no flags.
@@ -207,6 +241,8 @@ test("a flagged run that fails, or that derives the wrong date, both fail", () =
 test("verify runs both halves against this checkout and reports through the process streams", () => {
   const result = verify(resolve(import.meta.dirname, ".."), new Date().toISOString().slice(0, 10));
   assert.deepEqual(result.failures, [], result.failures.join("\n"));
+  assert.ok(result.notes.some(note => note.includes("with --date-fallback ") && note.includes("heading uses the pinned day")));
+  assert.ok(result.notes.some(note => note.includes("with --date-fallback=") && note.includes("heading uses the pinned day")));
   const previous = process.exitCode;
   report(result);
   assert.equal(process.exitCode, 0);
@@ -300,6 +336,10 @@ test("tracked workflow filenames use NUL records for every unusual component", t
     execFileSync("git", ["add", "--", file], {cwd: root});
   }
   const result = verify(root, "2030-12-31");
-  assert.equal(result.failures.length, names.length, result.failures.join("\n"));
+  // The fake generator ignores both pin spellings and returns the clock control heading.
+  assert.equal(result.failures.length, names.length + 2, result.failures.join("\n"));
+  for (const policy of ["--date-fallback 2000-02-29", "--date-fallback=2000-02-29"]) {
+    assert.ok(result.failures.includes(`with ${policy} expected '## 2026.1.2 - 2000-02-29', got '## 2026.1.2 - 2030-12-31'`));
+  }
   for (const name of names) assert.ok(result.failures.some(failure => failure.includes(`.github/workflows/${name}.yml`)));
 });
