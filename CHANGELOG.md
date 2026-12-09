@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Accept the pinned release changelog heading date ([pm-ts-starter-sg2m](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-sg2m.toon))
+
 ## 2026.12.7 - 2026-12-09
 
 ### Dependencies

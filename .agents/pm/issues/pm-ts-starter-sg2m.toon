@@ -2,12 +2,17 @@ id: pm-ts-starter-sg2m
 title: Accept the pinned release changelog heading date
 description: Accept both literal pinned --date-fallback spellings in versioned changelog hooks while preserving the clock-free heading check. The release workflow writes the pin when a pending version is prepared on a different day.
 type: Issue
-status: in_progress
+status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-ts-starter#263"
 created_at: "2026-12-09T08:02:07.186Z"
-updated_at: "2026-12-09T10:13:53.812Z"
+updated_at: "2026-12-09T14:01:30.100Z"
+closed_at: "2026-12-09T14:01:29.994Z"
+completed_at: "2026-12-09T14:01:29.994Z"
 author: codex-agent
+resolution: Implemented and merged in #264 (4cb393a).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #264 as 4cb393a; checks successful at head 4a6070a: CodeQL, changes, codeql, coverage-merge, coverage-shard (26, 1), coverage-shard (26, 2), coverage-shard (26, 3), coverage-shard (26, 4), coverage-shard (26, 5), quick-shard (22, 1), quick-shard (22, 2), quick-shard (22, 3), quick-shard (22, 4), quick-shard (22, 5), release-gate, test (22), test (26)."
 comments[4]{created_at,author,text}:
   "2026-12-09T08:02:34.843Z",codex-agent,"Issue 263 has no synced item in the base checkout. Plan: mirror the pm-ops literal calendar policy inside the existing invocation scan, retain the version/control comparison, and prove both pinned spellings, refusals, and the three-hook release rewrite."
   "2026-12-09T08:06:08.683Z",codex-agent,"Revert proof: ran the 17 new date-policy rows with only the verifier restored from origin/main in a disposable copy. All 17 failed (0 passed), including both accepted spellings and the specific missing-day and impossible-day refusals. All 17 pass with the fix. Real-case proof: rewrote changelog:full, changelog:check and release:notes in the origin/main package.json to --date-fallback 2026-12-09. The original verifier exited 1 with one refusal per hook. The patched verifier exited 0 and verified both pinned spellings produce the exact probe heading, distinct from the version and the unflagged control."
@@ -22,4 +27,5 @@ tests[1]{command,scope,timeout_seconds,provenance{author,created_at,source_kind,
 docs[2]{path,scope}:
   "https://github.com/unbraind/pm-ops/pull/295",project
   "https://github.com/unbraind/pm-ts-starter/issues/263",project
+close_reason: "Delivered by #264 \"Accept the pinned --date-fallback day the release tools commit (fixes #263)\" (merged as 4cb393a). Checks successful at the PR head 4a6070a: CodeQL, changes, codeql, coverage-merge, coverage-shard (26, 1), coverage-shard (26, 2), coverage-shard (26, 3), coverage-shard (26, 4), coverage-shard (26, 5), quick-shard (22, 1), quick-shard (22, 2), quick-shard (22, 3), quick-shard (22, 4), quick-shard (22, 5), release-gate, test (22), test (26)."
 body: ""
