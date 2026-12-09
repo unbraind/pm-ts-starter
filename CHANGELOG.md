@@ -1,9 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Accept the pinned release changelog heading date ([pm-ts-starter-sg2m](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-sg2m.toon))
+
 ## 2026.12.7 - 2026-12-07
 
 ### Dependencies
 
+- Bump the pm-github-workflows group with 2 updates ([#256](https://github.com/unbraind/pm-ts-starter/pull/256))
 - Bump the dependencies group with 2 updates ([#260](https://github.com/unbraind/pm-ts-starter/pull/260))
 
 ## 2026.12.6 - 2026-12-06
