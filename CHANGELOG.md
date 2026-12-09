@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Release checks rejected the pinned --date-fallback day the release tools commit, stranding re-prepared releases ([pm-ts-starter-sg2m](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-sg2m.toon))
+
 ## 2026.12.7 - 2026-12-09
 
 ### Dependencies
