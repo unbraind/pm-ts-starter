@@ -1,0 +1,30 @@
+id: pm-ts-starter-shared-changelog-date
+title: Use pm-ops' shared changelog date verifier export
+description: Adopt the shared release-changelog-date export so release hooks pinned by reusable Daily Release pass the package verifier.
+type: Chore
+status: open
+priority: 2
+tags[1]: "gh:unbraind/pm-ops#415"
+created_at: "2026-12-10T11:52:05.654Z"
+updated_at: "2026-12-10T12:30:41.308Z"
+author: codex-agent
+comments[6]{created_at,author,text}:
+  "2026-12-10T11:52:16.097Z",codex-agent,Follow the merged pm-context pilot. Keep the existing launcher entry point and derive regression hooks from this package's scripts.
+  "2026-12-10T11:53:46.375Z",codex-agent,"Revert proof: origin/main includes the local fallback fix from #264. Restoring only that vendored verifier passes the pinned-hook test and fails shared export identity. Restoring only the verifier from 1ea3d199, before #264, makes the pinned-hook test exit 1 for all four rewritten hooks (changelog, changelog:full, changelog:check, release:notes). Restoring the shared launcher passes both contracts."
+  "2026-12-10T11:54:53.532Z",codex-agent,"Local gates passed: release changelog date verifier, all three launcher tests via the linked pm test, typecheck, lint, and changelog check. The npm lockfile changes only pm-ops entries, and no generated changelog update was required. Full-suite and coverage gates are left to CI."
+  "2026-12-10T12:29:59.601Z",codex-agent,"Follow-up: reusable Daily Release pins its configured hooks before invoking release:check. Keep manifest-derived discovery for both date policies and retain the original date on hooks release preparation already pinned."
+  "2026-12-10T12:30:03.200Z",codex-agent,"Revert proof: restoring only the old date-from-version selector makes the new prepared-manifest row exit 1. The release-prepared hooks vanish from the fixture, while restoring support for the pinned policy keeps their original date and passes both states."
+  "2026-12-10T12:30:37.478Z",codex-agent,"Focused gates passed: 4/4 launcher tests, release changelog date verifier, typecheck, lint, and test typecheck. The real package manifest was not modified."
+files[4]{path,scope}:
+  package-lock.json,project
+  package.json,project
+  scripts/verify-release-changelog-date.ts,project
+  test/verify-release-changelog-date.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-concurrency=2 test/verify-release-changelog-date.test.ts,project,codex-agent,"2026-12-10T11:53:24.683Z",local_mutation,chore/adopt-pm-ops-changelog-date-export
+docs[4]{path,scope}:
+  CHANGELOG.md,project
+  docs/ci-tiers.md,project
+  docs/sdk-contract-process-inventory.md,project
+  README.md,project
+body: ""

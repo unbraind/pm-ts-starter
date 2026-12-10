@@ -25,7 +25,7 @@ Executable tracker JavaScript/TypeScript selects the code tier and remains eligi
 | Production audit and pack dry-run | — | yes | — | npm + Bun |
 | README package links, SDK compiler docs and compatibility floor | via tests | via tests | yes | npm + Bun |
 | Changelog consistency | — | yes | yes | npm + Bun |
-| Publish attestation and changelog-date verifiers | — | yes | — | npm + Bun |
+| Publish attestation and shared changelog-date verifier (`pm-ops/release-changelog-date`) | — | yes | — | npm + Bun |
 | Bun graph install and bunx compiler smoke | — | yes | — | graph install; bunx in PR |
 | CodeQL, separate workflow | matching paths | matching paths | filtered | main matching paths; weekly |
 
