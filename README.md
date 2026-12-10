@@ -139,6 +139,13 @@ MIT
 
 This package is release-ready for GitHub, npm, and Bun-compatible installs. CI runs type checking, build, production dependency audit, package packing, Bun install verification, and pm-changelog validation. The daily release workflow publishes only when commits exist after the latest release tag and uses pm-changelog to generate CHANGELOG.md and GitHub release notes.
 
+For this template repository, `npm run verify:release-changelog-date` runs the
+launcher in `scripts/verify-release-changelog-date.ts` backed by the shared
+`pm-ops/release-changelog-date` export. The verifier accepts
+`--date-from-version` in checked-in hooks and a pinned
+`--date-fallback YYYY-MM-DD` when Daily Release rewrites those hooks to
+re-prepare a release.
+
 ## Multi-agent merge safety
 
 This repo tracks its project management in `.agents/pm/` and ships a committed `.gitattributes`
