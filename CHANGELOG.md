@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Other
+
+- Use pm-ops' shared changelog date verifier export ([pm-ts-starter-shared-changelog-date](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-shared-changelog-date.toon))
+
 ## 2026.12.10 - 2026-12-10
 
 ### Fixed
