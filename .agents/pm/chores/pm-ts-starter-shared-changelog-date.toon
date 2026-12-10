@@ -2,12 +2,17 @@ id: pm-ts-starter-shared-changelog-date
 title: Use pm-ops' shared changelog date verifier export
 description: Adopt the shared release-changelog-date export so release hooks pinned by reusable Daily Release pass the package verifier.
 type: Chore
-status: open
+status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-ops#415"
 created_at: "2026-12-10T11:52:05.654Z"
-updated_at: "2026-12-10T12:30:41.308Z"
+updated_at: "2026-12-10T16:06:51.540Z"
+closed_at: "2026-12-10T16:06:51.501Z"
+completed_at: "2026-12-10T16:06:51.501Z"
 author: codex-agent
+resolution: Implemented and merged in #270 (5c9645c).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #270 as 5c9645c; checks successful at head 4d36edd: CodeQL, changes, codeql, coverage-merge, coverage-shard (26, 1), coverage-shard (26, 2), coverage-shard (26, 3), coverage-shard (26, 4), coverage-shard (26, 5), quick-shard (22, 1), quick-shard (22, 2), quick-shard (22, 3), quick-shard (22, 4), quick-shard (22, 5), release-gate, test (22), test (26)."
 comments[6]{created_at,author,text}:
   "2026-12-10T11:52:16.097Z",codex-agent,Follow the merged pm-context pilot. Keep the existing launcher entry point and derive regression hooks from this package's scripts.
   "2026-12-10T11:53:46.375Z",codex-agent,"Revert proof: origin/main includes the local fallback fix from #264. Restoring only that vendored verifier passes the pinned-hook test and fails shared export identity. Restoring only the verifier from 1ea3d199, before #264, makes the pinned-hook test exit 1 for all four rewritten hooks (changelog, changelog:full, changelog:check, release:notes). Restoring the shared launcher passes both contracts."
@@ -27,4 +32,5 @@ docs[4]{path,scope}:
   docs/ci-tiers.md,project
   docs/sdk-contract-process-inventory.md,project
   README.md,project
+close_reason: "Delivered by #270 \"Use pm-ops' shared changelog date verifier instead of the vendored copy\" (merged as 5c9645c). Checks successful at the PR head 4d36edd: CodeQL, changes, codeql, coverage-merge, coverage-shard (26, 1), coverage-shard (26, 2), coverage-shard (26, 3), coverage-shard (26, 4), coverage-shard (26, 5), quick-shard (22, 1), quick-shard (22, 2), quick-shard (22, 3), quick-shard (22, 4), quick-shard (22, 5), release-gate, test (22), test (26)."
 body: ""
