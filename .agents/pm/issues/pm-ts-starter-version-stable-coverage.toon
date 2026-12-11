@@ -1,0 +1,36 @@
+id: pm-ts-starter-version-stable-coverage
+title: Branch coverage depends on the installed pm CLI version
+description: Merged branch coverage must reach 100% on both supported test toolchains without lowering the threshold. Compare the pinned host with pm CLI 2026.12.11 and record a failing revert.
+type: Issue
+status: in_progress
+priority: 2
+tags[1]: "gh:unbraind/pm-ts-starter#275"
+created_at: "2026-12-11T12:36:45.923Z"
+updated_at: "2026-12-11T18:37:23.449Z"
+assignee: codex-sol
+claim_principal: codex-sol
+author: codex-sol
+comments[7]{created_at,author,text}:
+  "2026-12-11T12:36:57.205Z",codex-sol,"Both PR #272 merged artifacts report 953/954 branches. The sole unhit location is the raw schema definition guard at rehearsal.ts:210. Reproducing the five-shard CI run on 1fc07ab before changing it, then comparing the SDK settings normalization paths."
+  "2026-12-11T12:40:02.567Z",codex-sol,"Decision (a): keep the raw entry guard. The peer floor is 2026.10.17 and the supported locked 2026.11.27 SDK silently drops a numeric entry in schema/fields.json. The 2026.11.29 changelog entry pm-x17o8l and the published runtime confirm the loader now warns (runtime_schema_fields_entry_invalid:1 on 2026.12.11). Validate stored definitions before rejecting SDK warnings so the same malformed tracker reaches the real local guard on either host. Preserve rejection of all blocking SDK warnings and add a real command-harness regression."
+  "2026-12-11T12:46:20.750Z",codex-sol,"Verified the missing V8 range was return false in the non-object definition guard at rehearsal.ts:210. The exact CI merge checkout for 1fc07ab replayed the five CI raw-hit artifacts through the local merge command and exited 1 at 953/954. In the 2026.12.11 disposable copy, reverting only rehearsal.ts makes both new harness cases fail on the SDK warning remedy; restoring the change passes both. The linked focused runs pass 2/2 on the locked host."
+  "2026-12-11T13:14:38.847Z",codex-sol,"The first local shard reached 100% rehearsal coverage but hit the Node heap limit in a pre-existing smoke fixture that passed the entire system temp root to the SDK harness. A focused reproduction OOMed with a bounded heap. Pointing both fake-CLI failure cases at their already-owned disposable roots passes 2/2 on both CLI versions with the same bounded heap. Kept the real assertions, all test files, and coverage thresholds unchanged."
+  "2026-12-11T14:44:44.544Z",codex-sol,"Node 26.13.1 and installed pm CLI and pm-changelog 2026.12.11: all five quick CI shards pass, 574/574 tests with no failures, skips, cancellations or todos. Merged coverage is 3181/3181 lines, 964/964 branches and 170/170 functions over 10 required source files. The dependency manifest and lockfile are unchanged. The locked-host run follows serially."
+  "2026-12-11T16:22:10.039Z",codex-sol,"Dual-version merged proof on Node 26.13.1 passes: locked pm CLI and pm-changelog 2026.11.27 and disposable 2026.12.11 each pass 574/574 tests across five quick CI shards with no failures, skips, cancellations or todos. Both merge to 3181/3181 lines, 964/964 branches and 170/170 functions over 10 required sources. Commands: node scripts/coverage-gate.ts --shard N/5 --output coverage/dual-proof-N; node --expose-internals scripts/coverage-gate.ts --merge coverage/dual-proof-*/hits.json. npm and Bun release checks follow serially."
+  "2026-12-11T18:37:23.449Z",claude-hub,"Orchestrator: agent hit its 6 h limit during the release checks after the dual-version proof. Re-ran typecheck, lint, duplication, docstring, build (dist in sync) and changelog:check on the final tree: all pass. Committed and pushed for PR review."
+files[5]{path,scope}:
+  rehearsal.ts,project
+  scripts/coverage-gate.ts,project
+  test/coverage-merge.test.ts,project
+  test/rehearsal.test.ts,project
+  test/smoke.test.ts,project
+tests[3]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-concurrency=1 --test-name-pattern=non-object test/rehearsal.test.ts,project,codex-sol,"2026-12-11T12:42:05.204Z",local_mutation,test/branch-coverage-pm-cli-2026-12-11
+  node --test --test-concurrency=1 --test-name-pattern=branch-only test/coverage-merge.test.ts,project,codex-sol,"2026-12-11T12:42:05.204Z",local_mutation,test/branch-coverage-pm-cli-2026-12-11
+  node --test --test-concurrency=1 --test-name-pattern=pmJson test/smoke.test.ts,project,codex-sol,"2026-12-11T13:14:36.309Z",local_mutation,test/branch-coverage-pm-cli-2026-12-11
+docs[2]{path,scope}:
+  CHANGELOG.md,project
+  docs/schema-migration-rehearsal.md,project
+github_number: 275
+github_url: "https://github.com/unbraind/pm-ts-starter/issues/275"
+body: ""

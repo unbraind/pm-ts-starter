@@ -674,8 +674,6 @@ test("input audit refuses partial and silently normalized schema contracts", asy
     ["fields", { fields: [{ key: "legacy_ref", type: "string", required: "yes" }] }],
     ["fields", { fields: [{ key: "legacy_ref", type: "string", commands: ["erase"] }] }],
     ["fields", { fields: [{ key: "legacy_ref", type: "string", unsupported: true }] }],
-    ["fields", { fields: [null] }],
-    ["fields", { fields: [3] }],
     ["fields", { fields: [{ key: "legacy_ref", type: "string", value_schema: { type: "typo" } }] }],
     ["statuses", { statuses: [{}] }],
     ["statuses", { statuses: [{ id: "open", roles: ["unknown"] }] }],
@@ -717,6 +715,23 @@ test("input audit refuses partial and silently normalized schema contracts", asy
     const options = await fixture(t), file = join(options.source, "settings.json");
     writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), ...patch }));
     await assertSourcePreservedRefusal(options, "invalid_data");
+  });
+});
+
+test("registered rehearsal refuses non-object field definitions at the raw schema audit", async t => {
+  const command = await rehearsalCommand();
+  for (const definition of [null, 3]) await t.test(JSON.stringify(definition), async t => {
+    const options = await fixture(t);
+    const planFile = join(options.root, "plan.json");
+    writeFileSync(planFile, JSON.stringify(plan));
+    writeFileSync(join(options.source, "schema", "fields.json"), JSON.stringify({ fields: [definition] }));
+    const before = bytes(options.source);
+    await assert.rejects(async () => command.run({
+      command: "ts-starter rehearse-schema", args: [], global: {}, pm_root: options.root,
+      options: { source: options.source, plan: planFile, workDir: options.workDir },
+    }), { code: "invalid_data", message: "Repair incomplete, unsupported or lossy schema definitions before rehearsing." });
+    assert.equal(bytes(options.source), before);
+    assert.equal(existsSync(join(options.workDir, "rehearsal.json")), false);
   });
 });
 
