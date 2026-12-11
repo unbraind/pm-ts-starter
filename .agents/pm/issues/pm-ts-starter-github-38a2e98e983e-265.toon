@@ -1,0 +1,21 @@
+id: pm-ts-starter-github-38a2e98e983e-265
+title: "Date verifier follow-ups from #264: reject an unresolved --date-fallback flag token; past-tense Fixed entry"
+description: "GH issue #265: https://github.com/unbraind/pm-ts-starter/issues/265 · author @unbraind · created 2026-12-09T10:46:52Z · updated 2026-12-09T14:18:06Z"
+type: Issue
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-ts-starter#265","github_author:unbraind"
+created_at: "2026-12-09T10:46:52Z"
+updated_at: "2026-12-11T19:26:33.526Z"
+author: pm-github
+github_close_reason: ""
+github_closed_at: ""
+github_created_at: "2026-12-09T10:46:52Z"
+github_link_only: false
+github_number: 265
+github_release: ""
+github_state: open
+github_state_reason: unspecified
+github_updated_at: "2026-12-09T14:18:06Z"
+github_url: "https://github.com/unbraind/pm-ts-starter/issues/265"
+body: "Follow-ups from the CodeRabbit review of #264 (fixes #263). Both are Minor. They were accepted as follow-ups so the stranded v2026.12.07 release could be re-prepared without another review round.\n\n1. **Reject an unresolved fallback flag token** (`scripts/verify-release-changelog-date.ts:215`, thread PRRT_kwDOSZpwFM7BsZVp). The fallback branch checks only `operand?.unresolved`. For a hook such as `--date-fallback$(date '+=%F --title') 2026-12-09`, the flag token itself is unresolved, but the literal operand passes. At run time the generator receives `--date-fallback= --title 2026-12-09` and dates the heading from the clock. Check the flag token's `unresolved` value as well. Add a row that fails on revert. Literal `--date-fallback 2026-12-09` and `--date-fallback=2026-12-09` stay accepted.\n2. **Describe the past defect in the Fixed entry** (`CHANGELOG.md:7`, thread PRRT_kwDOSZpwFM7BsZVZ). Retitle pm item `pm-ts-starter-sg2m` in the past tense, for example \"Release checks rejected the pinned changelog date the release tools commit\". Regenerate the changelog rather than hand-editing it.\n\nAcceptance: each code change comes with a row that fails on revert; 100% coverage from one full run; the changelog is generated.\n\n\n---\n\n### GitHub comments (2)\n\n> **@unbraind** (2026-12-09T12:32:24Z)\n>\n> Two more shell-parsing cases from the pipeline's post-merge codex review of #264. The review ran after the merge, and it is the same class as item 1 above:\n> \n> 3. **A redirection target counts as a generator argument (fails open)** (`scripts/verify-release-changelog-date.ts:236`). For a hook such as `pm-changelog … --release-version-from-package 2> --date-fallback=2026-12-09`, the audit accepts the pinned day, but the generator receives no date pin, because the shell consumes `--date-fallback=…` as the redirection target. Exclude redirection operators and their targets from the argument list, and add a row that fails on revert.\n> 4. **Quoted separators split the scan (false refusal)** (`:173`). `--title \"Changes; December\" --date-fallback 2026-12-09` emits the correct heading, yet the audit refuses it, because the scan splits on `;` inside a quoted argument before tokenizing. Tokenize first, then split on unquoted separators only.\n> \n> The real release hooks are unaffected: the callee writes a plain `--date-fallback <day>`, and the replay of run 48234410983 passes.\n> \n\n> **@unbraind** (2026-12-09T14:18:06Z)\n>\n> Item 2 (past-tense Fixed entry) was done in the closure PR #267 (66deefc). Items 1, 3 and 4 (shell-parsing cases) remain."
