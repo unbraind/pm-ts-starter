@@ -1,0 +1,27 @@
+id: pm-ts-starter-github-38a2e98e983e-263
+title: "Release checks refuse the pinned --date-fallback day the release tools commit, so the stranded v2026.12.07 cannot be re-prepared"
+description: "GH issue #263: https://github.com/unbraind/pm-ts-starter/issues/263 · author @unbraind · state reason completed · created 2026-12-09T06:28:32Z · updated 2026-12-09T10:47:23Z"
+type: Issue
+status: closed
+priority: 2
+tags[2]: "gh:unbraind/pm-ts-starter#263","github_author:unbraind"
+created_at: "2026-12-09T06:28:32Z"
+updated_at: "2026-12-11T19:26:35.240Z"
+closed_at: "2026-12-09T10:47:23Z"
+completed_at: "2026-12-09T10:47:23Z"
+author: pm-github
+release: v2026.12.07
+dependencies[1]{id,kind,created_at,author,source_kind,author_source}:
+  pm-ts-starter-sg2m,related,"2026-12-11T19:26:35.214Z",pm-github,"cli:update:dep",detected
+close_reason: "Closed on GitHub as completed on 2026-12-09T10:47:23Z; closing PR https://github.com/unbraind/pm-ts-starter/pull/264 (\"Accept the pinned --date-fallback day the release tools commit (fixes #263)\")"
+github_close_reason: "Closed on GitHub as completed on 2026-12-09T10:47:23Z; closing PR https://github.com/unbraind/pm-ts-starter/pull/264 (\"Accept the pinned --date-fallback day the release tools commit (fixes #263)\")"
+github_closed_at: "2026-12-09T10:47:23Z"
+github_created_at: "2026-12-09T06:28:32Z"
+github_link_only: false
+github_number: 263
+github_release: v2026.12.07
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-09T10:47:23Z"
+github_url: "https://github.com/unbraind/pm-ts-starter/issues/263"
+body: "## Problem\n\nThe stranded release v2026.12.07 cannot be re-prepared. Run 48234410983 (`workflow_dispatch`, main at 1ea3d19) fails in **Run release checks** with 598 passing and 2 failing tests:\n\n```\n✖ verify runs both halves against this checkout and reports through the process streams\n✖ main verifies this checkout and reports through the process streams\n  'package.json: a generator invocation carries a version input but not --date-from-version: \"changelog:full\": ...'\n  (same for \"changelog:check\" and \"release:notes\")\n```\n\nThe package version 2026.12.7 is still unpublished, so the release decision re-releases it on 2026-12-09. The day in the version differs from the commit day, so the pinned reusable workflow (pm-ops daily-release.yml@300dbd7, adopted in #257) sets `RELEASE_HEADING_DATE=2026-12-09`. Its **Prepare npm changelog hooks** step then rewrites the three hooks to pin `--date-fallback 2026-12-09` in place of `--date-from-version` (pm-ops#295, \"Release commit pins the heading to 2026-12-09 in package.json script ...\"). `scripts/verify-release-changelog-date.ts` only knows `--date-from-version`, so it refuses the scripts that the release tools themselves just wrote.\n\nThe releases on 12-06 and 12-07 passed because their version day equaled the commit day, so nothing was pinned. Every resumed or late release now fails the same way.\n\n## Expected\n\nThe verifier accepts the two date policies the release tools produce, as pm-ops' own copy has done since pm-ops#295 (`scripts/verify-release-changelog-date.ts` on pm-ops main):\n- `--date-from-version` (unchanged), or\n- a pinned `--date-fallback <ISO day>` / `--date-fallback=<ISO day>` in its place.\n\nIt keeps refusing a bare `--date-fallback` without a day (that falls back to the clock) and a pinned day that does not exist on the calendar. The behavioural half keeps proving that the committed hooks produce a version-derived or pinned heading, never the clock.\n\n## Acceptance\n\n- Table rows for both accepted spellings and both refusals, each failing when the change is reverted.\n- 100% coverage from one full run; changelog generated, not hand-edited.\n- After merge: a plain `release.yml` dispatch on main prepares the release PR."

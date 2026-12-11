@@ -6,8 +6,8 @@ status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-ts-starter#275"
 created_at: "2026-12-11T12:36:45.923Z"
-updated_at: "2026-12-11T19:14:39.639Z"
-closed_at: "2026-12-11T19:14:39.615Z"
+updated_at: "2026-12-11T19:26:35.119Z"
+closed_at: "2026-12-11T19:13:56Z"
 completed_at: "2026-12-11T19:14:39.615Z"
 author: codex-sol
 resolution: Implemented and merged in #276 (6d2ba43).
@@ -36,6 +36,14 @@ docs[2]{path,scope}:
   CHANGELOG.md,project
   docs/schema-migration-rehearsal.md,project
 close_reason: "Delivered by #276 \"Keep 100% branch coverage independent of the installed pm CLI version (fixes #275)\" (merged as 6d2ba43). Checks successful at the PR head 54a7b87: CodeQL, changes, codeql, coverage-merge, coverage-shard (26, 1), coverage-shard (26, 2), coverage-shard (26, 3), coverage-shard (26, 4), coverage-shard (26, 5), quick-shard (22, 1), quick-shard (22, 2), quick-shard (22, 3), quick-shard (22, 4), quick-shard (22, 5), release-gate, test (22), test (26)."
+github_close_reason: "Closed on GitHub as completed on 2026-12-11T19:13:56Z; closing PR https://github.com/unbraind/pm-ts-starter/pull/276 (\"Keep 100% branch coverage independent of the installed pm CLI version (fixes #275)\")"
+github_closed_at: "2026-12-11T19:13:56Z"
+github_created_at: "2026-12-11T12:36:14Z"
+github_link_only: false
 github_number: 275
+github_release: ""
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-11T19:13:56Z"
 github_url: "https://github.com/unbraind/pm-ts-starter/issues/275"
 body: ""

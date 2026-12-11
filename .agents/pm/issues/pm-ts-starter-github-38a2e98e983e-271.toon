@@ -1,0 +1,21 @@
+id: pm-ts-starter-github-38a2e98e983e-271
+title: main-invocation guard throws ENOENT when the launcher is imported from stdin (fleet-wide template class)
+description: "GH issue #271: https://github.com/unbraind/pm-ts-starter/issues/271 · author @unbraind · created 2026-12-10T15:45:56Z · updated 2026-12-10T15:45:56Z"
+type: Issue
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-ts-starter#271","github_author:unbraind"
+created_at: "2026-12-10T15:45:56Z"
+updated_at: "2026-12-11T19:26:34.990Z"
+author: pm-github
+github_close_reason: ""
+github_closed_at: ""
+github_created_at: "2026-12-10T15:45:56Z"
+github_link_only: false
+github_number: 271
+github_release: ""
+github_state: open
+github_state_reason: unspecified
+github_updated_at: "2026-12-10T15:45:56Z"
+github_url: "https://github.com/unbraind/pm-ts-starter/issues/271"
+body: "## Problem\n\n`scripts/main-invocation.ts`'s `isMainInvocation(process.argv, import.meta.url)` throws `ENOENT` when the module that calls it is imported from a stdin module. In that case `process.argv[1]` is `-`, and the guard passes it to `realpathSync`.\n\nReproduce in a repository that uses the template's guard:\n\n```sh\nprintf 'import { verify } from \"./scripts/verify-release-changelog-date.ts\";\\n' | node --input-type=module -\n```\n\nThis throws `ENOENT` instead of importing the module without running `main()`.\n\n## Where it shows up\n\nThe changelog date verifier migration (pm-ops#417 export, pilot pm-context#282) puts every consumer's launcher behind this guard. An independent review of the 11 migration PRs reproduced the error:\n\n- **Pre-existing on main** with the same guard: pm-jira#266, pm-slack-standup#263, pm-todos#250.\n- **New with the migration**, because their vendored launchers did not use the guard: pm-slack#247, pm-ts-starter#270.\n- **Already fixed in its own migration:** pm-beads#273.\n\n## Expected\n\n`isMainInvocation` returns `false` when `process.argv[1]` is missing, `-`, or does not resolve to an existing file. It never throws. Add a row for the stdin case.\n\nBecause pm-ts-starter is the template, fix it here first. Then the fleet copies can be aligned, ideally by sharing the guard instead of vendoring it, the same way pm-ops/release-changelog-date replaced the vendored verifiers.\n\nImpact: Minor. Normal `node scripts/…` runs and test imports work. The migration PRs merge with this issue as their follow-up."
