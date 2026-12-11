@@ -443,7 +443,11 @@ export function runCoverageGate(
       for (const [dimension, field] of [["lines", "coveredLinePercent"], ["branches", "coveredBranchPercent"], ["functions", "coveredFunctionPercent"]] as const) {
         const actual = summary.totals[field];
         console.log(`Merged coverage ${dimension}: ${actual}% (required ${config.thresholds[dimension]}%)`);
-        if (actual < config.thresholds[dimension]) throw new Error(`coverage-gate: merged ${dimension} below threshold`);
+        if (actual < config.thresholds[dimension]) {
+          const uncovered = summary.files.flatMap(file => file.branches.filter(branch => branch.count === 0)
+            .map(branch => `  - uncovered branch at ${relative(rootDir, file.path).split(sep).join("/")}:${branch.line}`));
+          throw new Error([`coverage-gate: merged ${dimension} below threshold`, ...uncovered].join("\n"));
+        }
       }
     } catch (error) {
       console.error(error);
@@ -498,7 +502,7 @@ const repoRoot = resolve(import.meta.dirname, "..");
 /** Native records retain hit arrays as well as the original percentages. */
 interface NativeRecord { summary: NativeSummary }
 interface NativeSummary {
-  files: { path: string; [key: string]: unknown }[];
+  files: { path: string; branches: { line: number; count: number }[]; [key: string]: unknown }[];
   totals: { coveredLinePercent: number; coveredBranchPercent: number; coveredFunctionPercent: number };
 }
 /** Offset ranges preserve distinct branches and functions defined on the same line. */
