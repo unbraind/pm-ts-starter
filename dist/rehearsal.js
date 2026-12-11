@@ -148,7 +148,15 @@ function assertDefinitions(root, files, settings) {
         const data = files.get(relative(root, resolve(root, file)));
         if (!data)
             throw new RehearsalRefusal("invalid_data", "Persist every schema section before rehearsing; missing files cannot certify a complete schema.");
-        const parsed = JSON.parse(data.toString());
+        let parsed;
+        try {
+            parsed = JSON.parse(data.toString());
+        }
+        catch {
+            throw new RehearsalRefusal("invalid_data", "Repair malformed JSON in the stored schema before rehearsing.");
+        }
+        if (parsed === null)
+            throw new RehearsalRefusal("invalid_data", "Repair incomplete, unsupported or lossy schema definitions before rehearsing.");
         let valid;
         if (section === "workflows") {
             const statuses = resolveRuntimeStatusRegistry(settings.schema);
@@ -164,7 +172,8 @@ function assertDefinitions(root, files, settings) {
         else {
             const definitions = Array.isArray(parsed) ? parsed : parsed[section === "types" ? "definitions" : section] ?? parsed.definitions ?? parsed.item_types?.definitions;
             const inline = section === "types" ? raw.item_types?.definitions : raw.schema?.[section];
-            valid = Array.isArray(definitions) && [...inline ?? [], ...definitions].every((definition) => {
+            // Some hosts report a non-array inline section only as a settings warning; refuse it here before spreading it.
+            valid = Array.isArray(definitions) && (inline === undefined || Array.isArray(inline)) && [...inline ?? [], ...definitions].every((definition) => {
                 if (!definition || typeof definition !== "object")
                     return false;
                 const entry = definition;
@@ -210,10 +219,13 @@ async function inspect(root) {
     const files = snapshot(root);
     assertLocalSchema(root, files);
     const { settings, warnings } = await readSettingsWithMetadata(root);
-    if (warnings.some(warning => !warning.startsWith("runtime_schema_bootstrap_created:") && warning !== "settings_item_format_legacy_json_markdown_coerced_to_toon")) {
+    const unreliableSettings = warnings.some(warning => !warning.startsWith("runtime_schema_bootstrap_created:") && warning !== "settings_item_format_legacy_json_markdown_coerced_to_toon");
+    // Audit the stored bytes before rejecting SDK warnings. Some hosts silently
+    // drop malformed entries that other hosts report during schema hydration.
+    assertDefinitions(root, files, settings);
+    if (unreliableSettings) {
         throw new RehearsalRefusal("invalid_data", "Repair invalid tracker settings or schema files before rehearsing; SDK fallback settings cannot certify a corpus.");
     }
-    assertDefinitions(root, files, settings);
     const registry = resolveItemTypeRegistry(settings);
     if (registry.folders.some(folder => folder !== basename(folder) || excluded.has(folder) || ["history", "schema"].includes(folder)))
         throw new RehearsalRefusal("unsafe_storage", "Use flat, tracker-local item folders outside schema, history and runtime storage.");
