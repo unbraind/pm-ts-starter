@@ -2,14 +2,17 @@ id: pm-ts-starter-version-stable-coverage
 title: Branch coverage depends on the installed pm CLI version
 description: Merged branch coverage must reach 100% on both supported test toolchains without lowering the threshold. Compare the pinned host with pm CLI 2026.12.11 and record a failing revert.
 type: Issue
-status: in_progress
+status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-ts-starter#275"
 created_at: "2026-12-11T12:36:45.923Z"
-updated_at: "2026-12-11T18:55:42.801Z"
-assignee: codex-sol
-claim_principal: codex-sol
+updated_at: "2026-12-11T19:14:39.639Z"
+closed_at: "2026-12-11T19:14:39.615Z"
+completed_at: "2026-12-11T19:14:39.615Z"
 author: codex-sol
+resolution: Implemented and merged in #276 (6d2ba43).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #276 as 6d2ba43; checks successful at head 54a7b87: CodeQL, changes, codeql, coverage-merge, coverage-shard (26, 1), coverage-shard (26, 2), coverage-shard (26, 3), coverage-shard (26, 4), coverage-shard (26, 5), quick-shard (22, 1), quick-shard (22, 2), quick-shard (22, 3), quick-shard (22, 4), quick-shard (22, 5), release-gate, test (22), test (26)."
 comments[8]{created_at,author,text}:
   "2026-12-11T12:36:57.205Z",codex-sol,"Both PR #272 merged artifacts report 953/954 branches. The sole unhit location is the raw schema definition guard at rehearsal.ts:210. Reproducing the five-shard CI run on 1fc07ab before changing it, then comparing the SDK settings normalization paths."
   "2026-12-11T12:40:02.567Z",codex-sol,"Decision (a): keep the raw entry guard. The peer floor is 2026.10.17 and the supported locked 2026.11.27 SDK silently drops a numeric entry in schema/fields.json. The 2026.11.29 changelog entry pm-x17o8l and the published runtime confirm the loader now warns (runtime_schema_fields_entry_invalid:1 on 2026.12.11). Validate stored definitions before rejecting SDK warnings so the same malformed tracker reaches the real local guard on either host. Preserve rejection of all blocking SDK warnings and add a real command-harness regression."
@@ -32,6 +35,7 @@ tests[3]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
 docs[2]{path,scope}:
   CHANGELOG.md,project
   docs/schema-migration-rehearsal.md,project
+close_reason: "Delivered by #276 \"Keep 100% branch coverage independent of the installed pm CLI version (fixes #275)\" (merged as 6d2ba43). Checks successful at the PR head 54a7b87: CodeQL, changes, codeql, coverage-merge, coverage-shard (26, 1), coverage-shard (26, 2), coverage-shard (26, 3), coverage-shard (26, 4), coverage-shard (26, 5), quick-shard (22, 1), quick-shard (22, 2), quick-shard (22, 3), quick-shard (22, 4), quick-shard (22, 5), release-gate, test (22), test (26)."
 github_number: 275
 github_url: "https://github.com/unbraind/pm-ts-starter/issues/275"
 body: ""

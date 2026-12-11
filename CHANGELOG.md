@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Branch coverage depends on the installed pm CLI version ([pm-ts-starter-version-stable-coverage](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-version-stable-coverage.toon))
+
 ## 2026.12.11 - 2026-12-11
 
 ### Other
