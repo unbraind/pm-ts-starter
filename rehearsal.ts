@@ -212,7 +212,8 @@ function assertDefinitions(root: string, files: Map<string, Buffer>, settings: P
     } else {
       const definitions = Array.isArray(parsed) ? parsed : parsed[section === "types" ? "definitions" : section] ?? parsed.definitions ?? (parsed.item_types as { definitions?: unknown } | undefined)?.definitions;
       const inline = section === "types" ? raw.item_types?.definitions : raw.schema?.[section];
-      valid = Array.isArray(definitions) && [...inline ?? [], ...definitions].every((definition: unknown) => {
+      // Some hosts report a non-array inline section only as a settings warning; refuse it here before spreading it.
+      valid = Array.isArray(definitions) && (inline === undefined || Array.isArray(inline)) && [...inline ?? [], ...definitions].every((definition: unknown) => {
         if (!definition || typeof definition !== "object") return false;
         const entry = definition as Record<string, unknown>;
         const resolved = section === "fields" ? resolveRuntimeFieldRegistry({ ...settings.schema, fields: [definition as PmSettings["schema"]["fields"][number]] }).by_key.get(String(entry.key)) :

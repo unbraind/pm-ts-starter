@@ -172,7 +172,8 @@ function assertDefinitions(root, files, settings) {
         else {
             const definitions = Array.isArray(parsed) ? parsed : parsed[section === "types" ? "definitions" : section] ?? parsed.definitions ?? parsed.item_types?.definitions;
             const inline = section === "types" ? raw.item_types?.definitions : raw.schema?.[section];
-            valid = Array.isArray(definitions) && [...inline ?? [], ...definitions].every((definition) => {
+            // Some hosts report a non-array inline section only as a settings warning; refuse it here before spreading it.
+            valid = Array.isArray(definitions) && (inline === undefined || Array.isArray(inline)) && [...inline ?? [], ...definitions].every((definition) => {
                 if (!definition || typeof definition !== "object")
                     return false;
                 const entry = definition;
