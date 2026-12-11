@@ -1,21 +1,24 @@
 id: pm-ts-starter-github-38a2e98e983e-268
 title: Daily gated issue sync is failing
-description: "GH issue #268: https://github.com/unbraind/pm-ts-starter/issues/268 · author @github-actions[bot] · created 2026-12-09T17:54:57Z · updated 2026-12-10T19:40:27Z"
+description: "GH issue #268: https://github.com/unbraind/pm-ts-starter/issues/268 · author @github-actions[bot] · state reason completed · created 2026-12-09T17:54:57Z · updated 2026-12-11T19:34:04Z"
 type: Issue
-status: open
+status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#268","github_author:github-actions[bot]"
 created_at: "2026-12-09T17:54:57Z"
-updated_at: "2026-12-11T19:26:33.830Z"
+updated_at: "2026-12-11T20:48:57.743Z"
+closed_at: "2026-12-11T19:34:04Z"
+completed_at: "2026-12-11T19:34:04Z"
 author: pm-github
-github_close_reason: ""
-github_closed_at: ""
+close_reason: "Closed on GitHub as completed on 2026-12-11T19:34:04Z"
+github_close_reason: "Closed on GitHub as completed on 2026-12-11T19:34:04Z"
+github_closed_at: "2026-12-11T19:34:04Z"
 github_created_at: "2026-12-09T17:54:57Z"
 github_link_only: false
 github_number: 268
 github_release: ""
-github_state: open
-github_state_reason: unspecified
-github_updated_at: "2026-12-10T19:40:27Z"
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-11T19:34:04Z"
 github_url: "https://github.com/unbraind/pm-ts-starter/issues/268"
 body: "<!-- pm-github-sync-status -->\n\npm CLI 2026.11.27 is newer than the newest host this pm-github release was tested with (2026.11.22); continuing. If the apply step fails, move the workflow pin to a newer pm-github release.\n\nFailing step: Check caller changelog policy\nRun URL: https://github.com/unbraind/pm-ts-starter/actions/runs/48630374206/attempts/1\nRules: none\n\n\n---\n\n### GitHub comments (2)\n\n> **@coderabbitai[bot]** (2026-12-09T17:55:53Z)\n>\n> <!-- coderabbit-ai-generated:v1 -->\n> \n> <!-- This is an auto-generated issue plan by CodeRabbit -->\n> <details>\n> <summary>🔗 Related PRs</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> unbraind/pm-ts-starter#234 - Pin pm-github 2026.11.25 so the gated sync works with the installed pm CLI again [merged]\n> unbraind/pm-ts-starter#264 - Accept the pinned --date-fallback day the release tools commit (fixes `#263`) [merged]\n> </dd>\n> </dl>\n> </details>\n> \n> ---\n> <details>\n> <summary>📝 Issue Planner</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>\n> \n> - [ ] <!-- {\"checkboxId\":\"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9\"} --> Create Plan\n> </dd>\n> </dl>\n> </details>\n> \n> \n> ---\n> <details>\n> <summary> 🧪 Issue enrichment is currently in open beta.</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> \n> You can configure auto-planning by selecting labels in the issue_enrichment configuration.\n> \n> To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`:\n> ```yaml\n> issue_enrichment:\n>   auto_enrich:\n>     enabled: false\n> ```\n> </dd>\n> </dl>\n> </details>\n> \n> 💬 Have feedback or questions? Drop into our [discord](https://discord.gg/coderabbit)!\n\n> **@unbraind** (2026-12-09T20:18:00Z)\n>\n> Diagnosis (no change made).\n> \n> The 17:53Z sync (run 48367075545) tried to close the tracker item synced from #263, which #264 closed. That close adds a changelog entry. The caller's changelog check on pm-changelog 2026.11.27 refuses it as `tracker_changed`. pm-changelog 2026.12.4 and later no longer run that hook during syncs.\n> \n> The fix arrives with the pm-toolchain bump (#261), but #261 is red for another reason: on pm-ops 2026.12.6, the publish-attestation gate fails with \"no npm publish invocation was found\" for this repository's bare main-only release caller. pm-ops#410 fixes that, and it ships in pm-ops 2026.12.10. Dependabot's roughly 3-day toolchain lag means it should offer that version around 12-13. Once #261 carries pm-ops 2026.12.10 or later and merges, the next sync should succeed and close this issue.\n> \n> The same class is tracked in pm-slack#246 and pm-web#369."
