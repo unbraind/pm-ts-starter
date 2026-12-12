@@ -6,6 +6,15 @@
 
 - Branch coverage depends on the installed pm CLI version ([pm-ts-starter-version-stable-coverage](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-version-stable-coverage.toon))
 
+### Closed
+
+- Closed: Daily gated issue sync is failing ([pm-ts-starter-github-38a2e98e983e-268](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-268.toon))
+- Closed: Release checks refuse the pinned --date-fallback day the release tools commit, so the stranded v2026.12.07 cannot be re-prepared ([pm-ts-starter-github-38a2e98e983e-263](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-263.toon))
+
+### Dependencies
+
+- Bump the pm-toolchain group across 1 directory with 2 updates ([#272](https://github.com/unbraind/pm-ts-starter/pull/272))
+
 ## 2026.12.11 - 2026-12-11
 
 ### Other

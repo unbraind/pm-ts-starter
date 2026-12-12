@@ -18,6 +18,18 @@ test("the launcher re-exports the shared verify and main", () => {
   assert.equal(main, sharedMain);
 });
 
+for (const launcher of ["verify-release-changelog-date", "verify-release-publish-attestation", "docstring-gate"]) {
+  test(`stdin can import ${launcher} without running its check`, () => {
+    const output = execFileSync(process.execPath, ["--input-type=module", "-"], {
+      cwd: root,
+      encoding: "utf8",
+      input: `import "./scripts/${launcher}.ts"; console.log("imported");`,
+      timeout: testTimeout(30_000),
+    });
+    assert.equal(output, "imported\n");
+  });
+}
+
 test("the launcher passes on this checkout as-is", () => {
   const { failures } = verify(root, today);
   assert.deepEqual(failures, [], failures.join("\n"));

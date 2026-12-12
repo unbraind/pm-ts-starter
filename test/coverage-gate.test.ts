@@ -14,6 +14,7 @@
  */
 
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
@@ -35,6 +36,15 @@ const STRICT_THRESHOLDS = { lines: 100, branches: 100, functions: 100 } as const
 
 /** Thresholds demanding nothing, used to isolate the presence check. */
 const ZERO_THRESHOLDS = { lines: 0, branches: 0, functions: 0 } as const;
+
+test("stdin can import the coverage launcher without running the gate", () => {
+  const output = execFileSync(process.execPath, ["--input-type=module", "-", "--output"], {
+    cwd: join(import.meta.dirname, ".."),
+    encoding: "utf8",
+    input: 'import "./scripts/coverage-gate.ts"; console.log("imported");',
+  });
+  assert.equal(output, "imported\n");
+});
 
 /** Options for the fixture-writing helpers below. */
 interface GateFixtureOptions {
