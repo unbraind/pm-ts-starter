@@ -1,0 +1,23 @@
+id: pm-ts-starter-github-38a2e98e983e-280
+title: Roll out the stdin-safe main invocation guard to fleet launchers
+description: "GH issue #280: https://github.com/unbraind/pm-ts-starter/issues/280 · author @unbraind · created 2026-12-12T05:00:13Z · updated 2026-12-12T05:03:38Z"
+type: Issue
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-ts-starter#280","github_author:unbraind"
+created_at: "2026-12-12T05:00:13Z"
+updated_at: "2026-12-12T19:37:32.212Z"
+author: pm-github
+dependencies[1]{id,kind,created_at,author,source_kind,author_source}:
+  pm-ts-starter-t60g,related,"2026-12-12T19:37:32.182Z",pm-github,"cli:update:dep",detected
+github_close_reason: ""
+github_closed_at: ""
+github_created_at: "2026-12-12T05:00:13Z"
+github_link_only: false
+github_number: 280
+github_release: ""
+github_state: open
+github_state_reason: unspecified
+github_updated_at: "2026-12-12T05:03:38Z"
+github_url: "https://github.com/unbraind/pm-ts-starter/issues/280"
+body: "Follow-up to #271. Roll out the template's import-safe main invocation guard to the fleet launchers that vendor it.\n\nA Node stdin import uses `-` as argv[1]. Unguarded realpath lookup throws ENOENT. A shared guard should return false for missing, stdin, and unusable file arguments while preserving direct and symlinked invocation. Verify these cases per launcher, including coverage and docstring launchers that duplicate the guard locally.\n\nRead-only inventory of public fleet checkout HEADs and cached default refs found copies in pm-ado, pm-beads, pm-brief, pm-case, pm-changelog, pm-context, pm-csv, pm-evidence, pm-gantt-chart, pm-github, pm-glossary, pm-graph, pm-http, pm-hypothesis, pm-jev, pm-jira, pm-linear, pm-lint, pm-memory, pm-ops, pm-presets, pm-reduce, pm-review, pm-rlm, pm-screen, pm-slack, pm-slack-standup, pm-starter, pm-swarm, pm-todos, pm-unit, pm-vcs, and pm-web.\n\nAlso review the inline coverage guards in pm-ado and pm-jev, pm-linear's script-launcher variant, and the strict default in pm-rl's script-launcher. pm-beads' changelog launcher already filters stdin at its call site and still vendors the older shared guard for other launchers. Recheck each target's current main before rollout.\n\n\nThe same unguarded lookup also appears in pm-cli's repository-only `scripts/release/workspace-compatibility.mjs`, which calls `realpathSync(process.argv[1])` inside its entry check."
