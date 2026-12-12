@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- main-invocation guard throws ENOENT when the launcher is imported from stdin (fleet-wide template class) ([pm-ts-starter-github-38a2e98e983e-271](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-271.toon))
 - Branch coverage depends on the installed pm CLI version ([pm-ts-starter-version-stable-coverage](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-version-stable-coverage.toon))
 
 ### Closed
