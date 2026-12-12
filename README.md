@@ -146,6 +146,10 @@ launcher in `scripts/verify-release-changelog-date.ts` backed by the shared
 `--date-fallback YYYY-MM-DD` when Daily Release rewrites those hooks to
 re-prepare a release.
 
+The changelog date, publish attestation, docstring, and coverage launchers run
+their checks on direct file invocation. They can also be imported from tests or
+`node --input-type=module -` without starting the checks.
+
 ## Multi-agent merge safety
 
 This repo tracks its project management in `.agents/pm/` and ships a committed `.gitattributes`

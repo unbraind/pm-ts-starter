@@ -1,0 +1,11 @@
+id: pm-ts-starter-t60g
+title: Roll out the stdin-safe main invocation guard to fleet launchers
+description: "Follow-up to #271. Align fleet copies and duplicate launcher guards, with direct, symlink, stdin, missing and unresolvable-entry tests in each target."
+type: Issue
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-ts-starter#280",maintenance
+created_at: "2026-12-12T05:01:33.514Z"
+updated_at: "2026-12-12T05:01:33.514Z"
+author: codex-agent
+body: ""

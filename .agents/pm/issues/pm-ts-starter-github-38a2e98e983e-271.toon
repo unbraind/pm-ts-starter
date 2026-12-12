@@ -6,8 +6,25 @@ status: open
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#271","github_author:unbraind"
 created_at: "2026-12-10T15:45:56Z"
-updated_at: "2026-12-11T19:26:34.990Z"
+updated_at: "2026-12-12T05:11:14.514Z"
 author: pm-github
+comments[5]{created_at,author,text}:
+  "2026-12-12T04:56:51.260Z",codex-agent,"Reproduced ENOENT on Node stdin imports of scripts/verify-release-changelog-date.ts and scripts/coverage-gate.ts. Both attempted to resolve the stdin marker as a filesystem entry. Plan: make the shared guard return false for missing, stdin, and unusable paths, preserve canonical symlink comparison, and replace the coverage launcher’s duplicate guard. Existing docstring and attestation launchers already use the shared guard."
+  "2026-12-12T05:00:47.780Z",codex-agent,"Behavioral revert proofs at unchanged tests: restoring only scripts/main-invocation.ts yielded 11 failures out of 15, including stdin in all four launchers, unresolvable paths, invalid URL, directory, and a literal dash file. The missing argv and three direct, separate-entry and symlink compatibility tests passed with the old guard as expected. With the guard restored, restoring only scripts/coverage-gate.ts failed its stdin test with ENOENT (0 passed, 1 failed). Restoring both implementations passed 15 of 15 via pm test --run --progress."
+  "2026-12-12T05:02:18.623Z",codex-agent,"Fleet rollout is tracked separately in GitHub #280 and pm item pm-ts-starter-t60g. The read-only scan found the old shared guard in 33 other public checkouts. It also found inline coverage variants in pm-ado and pm-jev, plus script-launcher variants in pm-linear and pm-rl. pm-beads filters stdin in its changelog launcher and still has the old shared guard. This change only touches the template and its tests and documentation."
+  "2026-12-12T05:07:02.551Z",codex-agent,"Removed the outdated attestation test comment and asserted that runIfMain returns false for a missing entry path. In a disposable copy using the existing dependencies, that test failed with ENOENT on the baseline guard and passed on the fixed guard. Single-launcher checks passed via npm and Bun for changelog date, attestation, and docstrings. Bun stdin imported all four launchers and printed only the import marker. The rollout issue also tracks the repository-only pm-cli workspace compatibility script."
+  "2026-12-12T05:10:56.147Z",codex-agent,"Local gates passed: typecheck, lint, build, build:test, 51 documented declarations in 14 files, and duplication at 0% with 0 clone pairs. The 11 changed or referencing test files reported 102 passes and one existing direct-launcher test watchdog timeout. A complete isolated rerun of test/verify-release-changelog-date.test.ts using PM_TEST_TIME_SCALE=10 passed 7 of 7. All 103 distinct targeted tests passed across these runs. No coverage threshold or release gate changed. PR Actions will check the pushed head."
+files[6]{path,scope}:
+  scripts/coverage-gate.ts,project
+  scripts/main-invocation.ts,project
+  test/coverage-gate.test.ts,project
+  test/docstring-gate.test.ts,project
+  test/verify-release-changelog-date.test.ts,project
+  test/verify-release-publish-attestation.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-concurrency=2 --test-name-pattern='isMainInvocation|stdin can import' test/docstring-gate.test.ts test/coverage-gate.test.ts test/verify-release-changelog-date.test.ts,project,codex-agent,"2026-12-12T04:58:51.110Z",local_mutation,fix/main-invocation-stdin-271
+docs[1]{path,scope}:
+  README.md,project
 github_close_reason: ""
 github_closed_at: ""
 github_created_at: "2026-12-10T15:45:56Z"
