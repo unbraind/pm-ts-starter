@@ -2,7 +2,12 @@
 
 ## 2026.12.13 - 2026-12-13
 
-No changes.
+### Dependencies
+
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#288](https://github.com/unbraind/pm-ts-starter/pull/288))
+- Bump actions/setup-node from 7.1.0 to 7.2.0 ([#289](https://github.com/unbraind/pm-ts-starter/pull/289))
+- Bump the pm-github-workflows group with 2 updates ([#287](https://github.com/unbraind/pm-ts-starter/pull/287))
+- Bump the codeql-action group with 2 updates ([#286](https://github.com/unbraind/pm-ts-starter/pull/286))
 
 ## 2026.12.12 - 2026-12-12
 
