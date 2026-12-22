@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.22 - 2026-12-22
+
+### Dependencies
+
+- Bump actions/download-artifact from 8.0.1 to 8.0.2 ([#226](https://github.com/unbraind/pm-ts-starter/pull/226))
+- Bump the pm-toolchain group with 2 updates ([#305](https://github.com/unbraind/pm-ts-starter/pull/305))
+
 ## 2026.12.21 - 2026-12-21
 
 ### Dependencies
