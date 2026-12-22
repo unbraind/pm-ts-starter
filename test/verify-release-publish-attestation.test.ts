@@ -146,9 +146,8 @@ test("this repository's own workflows pass the gate", () => {
 test("the launcher runs only as the process entry point", () => {
   // A bare `if` at module scope leaves its own body unreachable from any
   // in-process test, which is how an entry point quietly stops running.
-  // A real path that is not this module: isMainInvocation resolves the argv
-  // entry, so a nonexistent one throws rather than answering the question.
   assert.equal(runIfMain(["node", resolve(root, "package.json")], import.meta.url, root), false);
+  assert.equal(runIfMain(["node", resolve(root, "does-not-exist.ts")], import.meta.url, root), false);
 });
 
 /**

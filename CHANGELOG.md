@@ -1,6 +1,114 @@
 # Changelog
 
-## 2026.11.19 - 2026-11-19
+## 2026.12.21 - 2026-12-21
+
+### Dependencies
+
+- Bump the pm-toolchain group with 2 updates ([#302](https://github.com/unbraind/pm-ts-starter/pull/302))
+
+## 2026.12.20 - 2026-12-20
+
+### Dependencies
+
+- Bump the codeql-action group with 2 updates ([#298](https://github.com/unbraind/pm-ts-starter/pull/298))
+- Bump the pm-github-workflows group with 2 updates ([#299](https://github.com/unbraind/pm-ts-starter/pull/299))
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#300](https://github.com/unbraind/pm-ts-starter/pull/300))
+
+## 2026.12.16 - 2026-12-16
+
+### Dependencies
+
+- Bump the pm-toolchain group with 2 updates ([#296](https://github.com/unbraind/pm-ts-starter/pull/296))
+
+## 2026.12.15 - 2026-12-15
+
+### Dependencies
+
+- Bump the dependencies group across 1 directory with 2 updates ([#294](https://github.com/unbraind/pm-ts-starter/pull/294))
+- Bump the pm-toolchain group with 2 updates ([#293](https://github.com/unbraind/pm-ts-starter/pull/293))
+
+## 2026.12.14 - 2026-12-14
+
+### Dependencies
+
+- Bump @types/node ([#291](https://github.com/unbraind/pm-ts-starter/pull/291))
+
+## 2026.12.13 - 2026-12-13
+
+### Dependencies
+
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#288](https://github.com/unbraind/pm-ts-starter/pull/288))
+- Bump actions/setup-node from 7.1.0 to 7.2.0 ([#289](https://github.com/unbraind/pm-ts-starter/pull/289))
+- Bump the pm-github-workflows group with 2 updates ([#287](https://github.com/unbraind/pm-ts-starter/pull/287))
+- Bump the codeql-action group with 2 updates ([#286](https://github.com/unbraind/pm-ts-starter/pull/286))
+
+## 2026.12.12 - 2026-12-12
+
+### Fixed
+
+- main-invocation guard throws ENOENT when the launcher is imported from stdin (fleet-wide template class) ([pm-ts-starter-github-38a2e98e983e-271](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-271.toon))
+- Branch coverage depends on the installed pm CLI version ([pm-ts-starter-version-stable-coverage](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-version-stable-coverage.toon))
+
+### Closed
+
+- Closed: Daily gated issue sync is failing ([pm-ts-starter-github-38a2e98e983e-268](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-268.toon))
+- Closed: Release checks refuse the pinned --date-fallback day the release tools commit, so the stranded v2026.12.07 cannot be re-prepared ([pm-ts-starter-github-38a2e98e983e-263](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-263.toon))
+
+### Dependencies
+
+- Bump the pm-toolchain group across 1 directory with 2 updates ([#272](https://github.com/unbraind/pm-ts-starter/pull/272))
+
+## 2026.12.11 - 2026-12-11
+
+### Other
+
+- Use pm-ops' shared changelog date verifier export ([pm-ts-starter-shared-changelog-date](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-shared-changelog-date.toon))
+
+## 2026.12.10 - 2026-12-10
+
+### Fixed
+
+- Release checks rejected the pinned --date-fallback day the release tools commit, stranding re-prepared releases ([pm-ts-starter-sg2m](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-sg2m.toon))
+
+## 2026.12.7 - 2026-12-09
+
+### Dependencies
+
+- Bump the pm-github-workflows group with 2 updates ([#256](https://github.com/unbraind/pm-ts-starter/pull/256))
+- Bump the dependencies group with 2 updates ([#260](https://github.com/unbraind/pm-ts-starter/pull/260))
+
+## 2026.12.6 - 2026-12-06
+
+### Dependencies
+
+- Bump minimatch from 11.0.9 to 11.0.10 ([#258](https://github.com/unbraind/pm-ts-starter/pull/258))
+- Bump unbraind/pm-ops/.github/workflows/daily-release.yml ([#257](https://github.com/unbraind/pm-ts-starter/pull/257))
+- Bump the codeql-action group across 1 directory with 2 updates ([#235](https://github.com/unbraind/pm-ts-starter/pull/235))
+
+## 2026.12.4 - 2026-12-04
+
+### Fixed
+
+- Bound the runner time for Dependabot auto-merge automation ([pm-ts-starter-github-38a2e98e983e-242](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-242.toon))
+- Bun release gate hangs after its last test and CI jobs have no timeout (two runners held for 2+ hours) ([pm-ts-starter-github-38a2e98e983e-204](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-204.toon))
+
+### Dependencies
+
+- Bump cross-spawn from 7.0.6 to 7.1.2 ([#250](https://github.com/unbraind/pm-ts-starter/pull/250))
+- Bump the dependencies group across 1 directory with 2 updates ([#248](https://github.com/unbraind/pm-ts-starter/pull/248))
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#245](https://github.com/unbraind/pm-ts-starter/pull/245))
+
+## 2026.11.27 - 2026-11-27
+
+No changes.
+
+## 2026.11.24 - 2026-11-25
+
+### Closed
+
+- Closed: Release timeout reports stale workflow approval after automatic approval succeeded ([pm-ts-starter-github-38a2e98e983e-191](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-191.toon))
+
+## 2026.11.19 - 2026-11-20
 
 ### Other
 
@@ -23,6 +131,10 @@
 
 ## 2026.11.10 - 2026-11-10
 
+### Other
+
+- Use public SDK TOON codecs in generated backend projects ([pm-ts-starter-sdk-toon-codec](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-sdk-toon-codec.toon))
+
 ### Dependencies
 
 - Bump the pm-toolchain group with 3 updates ([#206](https://github.com/unbraind/pm-ts-starter/pull/206))
@@ -37,6 +149,18 @@
 
 - Closed: Update rehearsal startup characterization for the SDK 2026.10.25 read-only fix ([pm-ts-starter-github-38a2e98e983e-169](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-169.toon))
 
+### Dependencies
+
+- Bump the pm-toolchain group with 2 updates ([#195](https://github.com/unbraind/pm-ts-starter/pull/195))
+- Bump @unbrained/pm-cli ([#192](https://github.com/unbraind/pm-ts-starter/pull/192))
+- Bump @unbrained/pm-cli ([#189](https://github.com/unbraind/pm-ts-starter/pull/189))
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#188](https://github.com/unbraind/pm-ts-starter/pull/188))
+- Bump eslint ([#186](https://github.com/unbraind/pm-ts-starter/pull/186))
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#180](https://github.com/unbraind/pm-ts-starter/pull/180))
+- Bump @types/node ([#181](https://github.com/unbraind/pm-ts-starter/pull/181))
+- Bump unbraind/pm-github/.github/workflows/pm-github-closeout.yml ([#179](https://github.com/unbraind/pm-ts-starter/pull/179))
+- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#178](https://github.com/unbraind/pm-ts-starter/pull/178))
+
 ## 2026.10.31 - 2026-10-31
 
 ### Fixed
@@ -45,7 +169,9 @@
 
 ## 2026.10.30 - 2026-10-30
 
-No changes.
+### Dependencies
+
+- Bump the pm-toolchain group with 3 updates ([#174](https://github.com/unbraind/pm-ts-starter/pull/174))
 
 ## 2026.10.29 - 2026-10-29
 
@@ -57,9 +183,17 @@ No changes.
 
 - Make the 2026.10.23 pm toolchain bump pass: refresh SDK-inferred declarations and generated changelog ([pm-ts-starter-tc1023](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-tc1023.toon))
 
+### Dependencies
+
+- Bump the pm-toolchain group with 2 updates ([#172](https://github.com/unbraind/pm-ts-starter/pull/172))
+- Bump the pm-toolchain group with 3 updates ([#168](https://github.com/unbraind/pm-ts-starter/pull/168))
+
 ## 2026.10.27 - 2026-10-27
 
-No changes.
+### Dependencies
+
+- Bump the pm-toolchain group with 2 updates ([#165](https://github.com/unbraind/pm-ts-starter/pull/165))
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#162](https://github.com/unbraind/pm-ts-starter/pull/162))
 
 ## 2026.10.26 - 2026-10-26
 
@@ -67,19 +201,33 @@ No changes.
 
 - Point the npm homepage at the package's website and link the author ([pm-ts-starter-y488](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-y488.toon))
 
+### Dependencies
+
+- Bump jscpd ([#163](https://github.com/unbraind/pm-ts-starter/pull/163))
+
 ## 2026.10.25 - 2026-10-25
 
 ### Added
 
+- Compile consumer examples against minimum and current SDK contracts ([pm-ts-starter-sdk-contract-drift](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/features/pm-ts-starter-sdk-contract-drift.toon))
 - Rehearse extension item schema migrations without changing source trackers ([pm-ts-starter-schema-rehearsal](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/features/pm-ts-starter-schema-rehearsal.toon))
 - Generate deployable typed backend conformance extensions ([pm-ts-starter-conformance](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/features/pm-ts-starter-conformance.toon))
-- Compile consumer examples against minimum and current SDK contracts ([pm-ts-starter-sdk-contract-drift](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/features/pm-ts-starter-sdk-contract-drift.toon))
+
+### Dependencies
+
+- Bump the codeql-action group across 1 directory with 2 updates ([#157](https://github.com/unbraind/pm-ts-starter/pull/157))
+- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#158](https://github.com/unbraind/pm-ts-starter/pull/158))
+- Bump unbraind/pm-github/.github/workflows/pm-github-closeout.yml ([#159](https://github.com/unbraind/pm-ts-starter/pull/159))
 
 ## 2026.10.24 - 2026-10-24
 
 ### Fixed
 
 - README pin sentence restates exact dev pins, so every toolchain bump fails CI ([pm-ts-starter-o0c4](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-o0c4.toon))
+
+### Dependencies
+
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#146](https://github.com/unbraind/pm-ts-starter/pull/146))
 
 ## 2026.10.23 - 2026-10-23
 
@@ -102,43 +250,65 @@ No changes.
 
 ## 2026.10.21 - 2026-10-21
 
-No changes.
+### Dependencies
+
+- Bump the pm-toolchain group across 1 directory with 2 updates ([#143](https://github.com/unbraind/pm-ts-starter/pull/143))
+- Bump eslint ([#144](https://github.com/unbraind/pm-ts-starter/pull/144))
 
 ## 2026.10.20 - 2026-10-20
 
-No changes.
+### Dependencies
+
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#140](https://github.com/unbraind/pm-ts-starter/pull/140))
 
 ## 2026.10.19 - 2026-10-19
 
-No changes.
+### Dependencies
+
+- Bump the codeql-action group with 2 updates ([#139](https://github.com/unbraind/pm-ts-starter/pull/139))
 
 ## 2026.10.17 - 2026-10-17
 
-No changes.
+### Dependencies
+
+- Bump the pm-toolchain group across 1 directory with 2 updates ([#136](https://github.com/unbraind/pm-ts-starter/pull/136))
 
 ## 2026.10.16 - 2026-10-16
 
-No changes.
+### Dependencies
+
+- Bump @unbrained/pm-cli ([#134](https://github.com/unbraind/pm-ts-starter/pull/134))
 
 ## 2026.10.15 - 2026-10-15
 
-No changes.
+### Dependencies
+
+- Bump @unbrained/pm-cli ([#132](https://github.com/unbraind/pm-ts-starter/pull/132))
 
 ## 2026.10.13 - 2026-10-13
 
-No changes.
+### Dependencies
+
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#129](https://github.com/unbraind/pm-ts-starter/pull/129))
+- Bump the dependencies group with 3 updates ([#128](https://github.com/unbraind/pm-ts-starter/pull/128))
 
 ## 2026.10.11 - 2026-10-11
 
-No changes.
+### Dependencies
+
+- Bump the codeql-action group with 2 updates ([#126](https://github.com/unbraind/pm-ts-starter/pull/126))
 
 ## 2026.10.9 - 2026-10-09
 
-No changes.
+### Dependencies
+
+- Bump the pm-toolchain group with 2 updates ([#124](https://github.com/unbraind/pm-ts-starter/pull/124))
 
 ## 2026.10.8 - 2026-10-08
 
-No changes.
+### Dependencies
+
+- Bump @unbrained/pm-cli ([#122](https://github.com/unbraind/pm-ts-starter/pull/122))
 
 ## 2026.10.5 - 2026-10-05
 
@@ -170,11 +340,21 @@ No changes.
 
 - Closed: Add fail-closed docstring, duplication, lint, and authored-TypeScript gates ([pm-ts-starter-s2kh](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-s2kh.toon))
 
+### Dependencies
+
+- Bump @types/node from 26.6.1 to 26.6.2 ([#107](https://github.com/unbraind/pm-ts-starter/pull/107))
+
 ## 2026.9.18 - 2026-09-18
 
 ### Other
 
 - Certify pm CLI 2026.9.17 ([pm-ts-starter-dtup](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-dtup.toon))
+
+### Dependencies
+
+- Bump pm-changelog from 2026.9.6 to 2026.9.13 ([#102](https://github.com/unbraind/pm-ts-starter/pull/102))
+- Bump @types/node from 26.4.1 to 26.5.1 ([#103](https://github.com/unbraind/pm-ts-starter/pull/103))
+- Bump the codeql-action group with 2 updates ([#104](https://github.com/unbraind/pm-ts-starter/pull/104))
 
 ## 2026.9.13 - 2026-09-13
 
@@ -200,6 +380,12 @@ No changes.
 
 - Consume the canonical attestation gate instead of carrying a copy of it ([pm-ts-starter-ptzs](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-ptzs.toon))
 
+### Dependencies
+
+- Bump @unbrained/pm-cli from 2026.8.31 to 2026.9.3 ([#91](https://github.com/unbraind/pm-ts-starter/pull/91))
+- Bump pm-changelog from 2026.8.30 to 2026.9.2 ([#92](https://github.com/unbraind/pm-ts-starter/pull/92))
+- Bump @types/node from 26.4.0 to 26.4.1 ([#93](https://github.com/unbraind/pm-ts-starter/pull/93))
+
 ## 2026.9.1 - 2026-09-01
 
 ### Fixed
@@ -221,12 +407,16 @@ No changes.
 
 - Closed: Pin pm-changelog 2026.8.30 before the next release ([pm-ts-starter-uciv](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-uciv.toon))
 
+### Dependencies
+
+- Bump @types/node from 26.2.0 to 26.4.0 ([#82](https://github.com/unbraind/pm-ts-starter/pull/82))
+
 ## 2026.8.29 - 2026-08-29
 
 ### Fixed
 
-- A failed provenance publish silently falls back to an unattested one ([pm-ts-starter-d3ry](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-d3ry.toon))
 - The publish-attestation gate misses a publish routed through an unquoted shell variable ([pm-ts-starter-1ey8](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-1ey8.toon))
+- A failed provenance publish silently falls back to an unattested one ([pm-ts-starter-d3ry](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-d3ry.toon))
 
 ### Closed
 
@@ -246,6 +436,13 @@ No changes.
 ### Closed
 
 - Closed: The identity gate deadlocks the one remediation its own failure message prescribes ([pm-ts-starter-kaek](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-kaek.toon))
+
+### Dependencies
+
+- Bump pm-ops from 2026.8.10 to 2026.8.17 ([#70](https://github.com/unbraind/pm-ts-starter/pull/70))
+- Bump pm-changelog from 2026.8.12 to 2026.8.17 ([#71](https://github.com/unbraind/pm-ts-starter/pull/71))
+- Bump pm-changelog from 2026.8.7 to 2026.8.12 ([#64](https://github.com/unbraind/pm-ts-starter/pull/64))
+- Bump pm-ops from 2026.8.8 to 2026.8.10 ([#63](https://github.com/unbraind/pm-ts-starter/pull/63))
 
 ## 2026.8.17 - 2026-08-17
 
@@ -298,7 +495,11 @@ No changes.
 
 ## 2026.8.3 - 2026-08-03
 
-No changes.
+### Dependencies
+
+- Bump pm-changelog from 2026.7.26 to 2026.7.29 ([#51](https://github.com/unbraind/pm-ts-starter/pull/51))
+- Bump @types/node from 26.1.1 to 26.1.2 ([#50](https://github.com/unbraind/pm-ts-starter/pull/50))
+- Bump @unbrained/pm-cli from 2026.7.29 to 2026.7.30 ([#49](https://github.com/unbraind/pm-ts-starter/pull/49))
 
 ## 2026.8.1 - 2026-08-01
 
@@ -343,6 +544,10 @@ No changes.
 
 - Adopt pm-cli 2026.7.26 typed authoring contracts and remove the any-cast defineExtension shim ([pm-ts-starter-0cd3](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/tasks/pm-ts-starter-0cd3.toon))
 
+### Dependencies
+
+- Bump pm-changelog from 2026.7.25 to 2026.7.26 ([#38](https://github.com/unbraind/pm-ts-starter/pull/38))
+
 ## 2026.7.26 - 2026-07-26
 
 ### Other
@@ -379,7 +584,11 @@ No changes.
 
 ## 2026.7.21 - 2026-07-21
 
-No changes.
+### Dependencies
+
+- Bump @unbrained/pm-cli from 2026.7.12 to 2026.7.19 ([#28](https://github.com/unbraind/pm-ts-starter/pull/28))
+- Bump pm-changelog from 2026.7.12 to 2026.7.18 ([#27](https://github.com/unbraind/pm-ts-starter/pull/27))
+- Bump actions/setup-node from 6 to 7 ([#26](https://github.com/unbraind/pm-ts-starter/pull/26))
 
 ## 2026.7.19 - 2026-07-19
 
@@ -393,11 +602,20 @@ No changes.
 
 ## 2026.7.13 - 2026-07-13
 
-No changes.
+### Dependencies
+
+- Bump pm-changelog from 2026.7.10 to 2026.7.12 ([#25](https://github.com/unbraind/pm-ts-starter/pull/25))
+- Bump @unbrained/pm-cli from 2026.7.10 to 2026.7.12 ([#24](https://github.com/unbraind/pm-ts-starter/pull/24))
 
 ## 2026.7.11 - 2026-07-11
 
-No changes.
+### Dependencies
+
+- Bump typescript from 6.0.3 to 7.0.2
+- Bump @unbrained/pm-cli from 2026.7.6 to 2026.7.10
+- Bump @types/node from 25.9.3 to 26.1.1
+- Bump pm-changelog from 2026.7.6 to 2026.7.10
+- Bump actions/checkout from 6 to 7
 
 ## 2026.7.10 - 2026-07-10
 

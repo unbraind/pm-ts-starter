@@ -92,6 +92,29 @@ export function negative() { return "negative"; }
   assert.throws(()=>mergeCoverageShards(root,[paths[0]!,paths[0]!],["src/value.ts"]),/duplicate or missing/);
 });
 
+test("branch-only merge failures identify every uncovered branch", t => {
+  const root = coverageFixture(t, "coverage branch diagnostic-");
+  writeFileSync(join(root, "src/value.ts"), `export function first(value: boolean) { return value ? 1 : 0; }
+export function second(value: boolean) { return value ? 2 : 0; }
+`);
+  writeFileSync(join(root, "test/value.test.ts"), `import assert from "node:assert/strict";
+import { first, second } from "../src/value.ts";
+assert.equal(first(true), 1);
+assert.equal(second(true), 2);
+`);
+  assert.equal(runCoverageGate(root, "ignore", { shard: "1/1", output: "whole" }), 0);
+  const errors = t.mock.method(console, "error", () => undefined);
+  assert.equal(runCoverageGate(root, "ignore", { merge: ["whole/hits.json"] }), 1);
+  assert.equal(errors.mock.callCount(), 1);
+  const error: unknown = errors.mock.calls[0]?.arguments[0];
+  assert.ok(error instanceof Error);
+  assert.deepEqual(error.message.split("\n"), [
+    "coverage-gate: merged branches below threshold",
+    "  - uncovered branch at src/value.ts:1",
+    "  - uncovered branch at src/value.ts:2",
+  ]);
+});
+
 test("merged coverage matches the native report when the summary exceeds 1 MiB", t => {
   const root = coverageFixture(t, "coverage large-");
   const source = "src/large.ts";

@@ -40,6 +40,8 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpath
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { isMainInvocation } from "./main-invocation.ts";
+
 /**
  * Minimum acceptable percentage for each coverage dimension Node reports.
  *
@@ -443,7 +445,11 @@ export function runCoverageGate(
       for (const [dimension, field] of [["lines", "coveredLinePercent"], ["branches", "coveredBranchPercent"], ["functions", "coveredFunctionPercent"]] as const) {
         const actual = summary.totals[field];
         console.log(`Merged coverage ${dimension}: ${actual}% (required ${config.thresholds[dimension]}%)`);
-        if (actual < config.thresholds[dimension]) throw new Error(`coverage-gate: merged ${dimension} below threshold`);
+        if (actual < config.thresholds[dimension]) {
+          const uncovered = summary.files.flatMap(file => file.branches.filter(branch => branch.count === 0)
+            .map(branch => `  - uncovered branch at ${relative(rootDir, file.path).split(sep).join("/")}:${branch.line}`));
+          throw new Error([`coverage-gate: merged ${dimension} below threshold`, ...uncovered].join("\n"));
+        }
       }
     } catch (error) {
       console.error(error);
@@ -498,7 +504,7 @@ const repoRoot = resolve(import.meta.dirname, "..");
 /** Native records retain hit arrays as well as the original percentages. */
 interface NativeRecord { summary: NativeSummary }
 interface NativeSummary {
-  files: { path: string; [key: string]: unknown }[];
+  files: { path: string; branches: { line: number; count: number }[]; [key: string]: unknown }[];
   totals: { coveredLinePercent: number; coveredBranchPercent: number; coveredFunctionPercent: number };
 }
 /** Offset ranges preserve distinct branches and functions defined on the same line. */
@@ -548,7 +554,7 @@ export function mergeCoverageShards(rootDir: string, paths: readonly string[], r
 /**
  * Runs the coverage gate when the module is the process's main script, then
  * exits with the gate's code. When the module is imported (e.g. from the test
- * suite), the `process.argv[1]` guard is false and the function returns without
+ * suite or stdin), the entry-point guard is false and the function returns without
  * calling `process.exit`, so tests can import and exercise every other path
  * without the module terminating the test process.
  *
@@ -561,14 +567,7 @@ export function mergeCoverageShards(rootDir: string, paths: readonly string[], r
  *   script's own parent directory.
  */
 export function runScriptEntry(rootDir: string = repoRoot): void {
-  // Compare canonical paths rather than just-normalised ones: `resolve` only
-  // normalises `process.argv[1]`, while `fileURLToPath(import.meta.url)` reflects
-  // the ESM loader's symlink-resolved path (unless --preserve-symlinks is set).
-  // Without realpathSync on both sides, invoking the script through a symlinked
-  // path component would leave the guard false and the gate would return
-  // without running — a silent pass, which is the one outcome this gate exists
-  // to prevent.
-  if (process.argv[1] && realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url))) {
+  if (isMainInvocation(process.argv, import.meta.url)) {
     const args = process.argv.slice(2);
     const merge = args.indexOf("--merge"), shard = args.indexOf("--shard"), output = args.indexOf("--output");
     for (const [flag, index] of [["--shard", shard], ["--output", output]] as const) {

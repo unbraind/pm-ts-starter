@@ -912,7 +912,7 @@ test("pmJson throws on non-JSON pm output (exercised via search-demo)", async (t
 
   await withFakePmOnPath(dir, "#!/bin/sh\necho 'this is not json'\n", async () => {
     await assert.rejects(
-      () => harness.runCommand({ command: "ts-starter search-demo", options: { query: "test" }, args: [], pmRoot: "/tmp" }),
+      () => harness.runCommand({ command: "ts-starter search-demo", options: { query: "test" }, args: [], pmRoot: dir }),
       (err: unknown) => isPmCliExpectedError(err) && /non-JSON/.test((err as Error).message),
     );
   });
@@ -1189,20 +1189,20 @@ test("context-demo defaults to json format when --format is omitted", async (t) 
   assert.ok(direct, "the authored command also defaults without host-injected options");
 });
 
-/** Exercise a silent failing CLI in a disposable command fixture. */
-async function withSilentFailingPm(t: TestContext, body: () => Promise<void>): Promise<void> {
+/** Exercise a silent failing CLI with an isolated harness workspace. */
+async function withSilentFailingPm(t: TestContext, body: (dir: string) => Promise<void>): Promise<void> {
   const dir = mkdtempSync(join(tmpdir(), "pm-ts-starter-silent-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  await withFakePmOnPath(dir, "#!/bin/sh\nexit 1\n", body);
+  await withFakePmOnPath(dir, "#!/bin/sh\nexit 1\n", () => body(dir));
 }
 
 test("pmJson failure with empty stderr uses the period fallback in the message", async (t) => {
 
   // A fake `pm` that exits 1 with no output — exercises the empty-detail
   // arms of the pmJson failure message and cause construction.
-  await withSilentFailingPm(t, async () => {
+  await withSilentFailingPm(t, async dir => {
     await assert.rejects(
-      () => harness.runCommand({ command: "ts-starter search-demo", options: { query: "test" }, args: [], pmRoot: "/tmp" }),
+      () => harness.runCommand({ command: "ts-starter search-demo", options: { query: "test" }, args: [], pmRoot: dir }),
       (err: unknown) => {
         if (!isPmCliExpectedError(err)) return false;
         const msg = (err as Error).message;

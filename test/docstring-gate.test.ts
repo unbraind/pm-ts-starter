@@ -194,14 +194,31 @@ test("docstring gate isMainInvocation canonicalizes a symlinked moduleUrl, as --
   }
 });
 
-test("docstring gate isMainInvocation throws rather than skipping the gate when argv[1] cannot be resolved", () => {
-  const gateUrl = pathToFileURL(resolve(packageRoot, "scripts", "docstring-gate.ts")).href;
-  // Returning false here would leave `npm run docstring` exiting 0 having
-  // scanned nothing - a required release check reporting success without doing
-  // its job. Crashing is the safe outcome, so assert it is what happens.
-  assert.throws(
-    () => isMainInvocation([process.execPath, resolve(packageRoot, "does-not-exist.ts")], gateUrl),
-    (error: unknown) => (error as NodeJS.ErrnoException).code === "ENOENT",
-    "an unresolvable entry must propagate, not silently decline to run the gate",
-  );
+const gatePath = resolve(packageRoot, "scripts", "docstring-gate.ts");
+const gateUrl = pathToFileURL(gatePath).href;
+for (const [label, args, moduleUrl] of [
+  ["missing argv[1]", [], gateUrl],
+  ["stdin", ["-"], gateUrl],
+  ["missing entry file", [resolve(packageRoot, "does-not-exist.ts")], gateUrl],
+  ["non-directory path component", [join(gatePath, "child.ts")], gateUrl],
+  ["matching directory", [packageRoot], pathToFileURL(packageRoot).href],
+  ["unresolvable module path", [gatePath], pathToFileURL(join(gatePath, "child.ts")).href],
+  ["invalid module URL", [gatePath], "data:text/javascript,"],
+] as const) {
+  test(`docstring gate isMainInvocation returns false for ${label}`, () => {
+    assert.equal(isMainInvocation([process.execPath, ...args], moduleUrl), false);
+  });
+}
+
+test("docstring gate isMainInvocation recognizes the stdin marker even if a file named - exists", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "pm-ts-starter-docgate-stdin-"));
+  const cwd = process.cwd();
+  t.after(() => {
+    process.chdir(cwd);
+    rmSync(root, { recursive: true, force: true });
+  });
+  const dash = join(root, "-");
+  writeFileSync(dash, "");
+  process.chdir(root);
+  assert.equal(isMainInvocation([process.execPath, "-"], pathToFileURL(dash).href), false);
 });
