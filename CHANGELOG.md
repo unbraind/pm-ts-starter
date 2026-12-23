@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Authenticate CI release lookups and continue merged releases from their tag ([pm-ts-starter-ci-token-continuation](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-ci-token-continuation.toon))
+
 ## 2026.12.23 - 2026-12-23
 
 ### Dependencies
