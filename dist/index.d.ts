@@ -180,7 +180,7 @@ declare const manifestMirror: {
     readonly capabilities: ("commands" | "hooks" | "importers" | "parser" | "preflight" | "renderers" | "schema" | "search" | "services")[];
 };
 declare const composedModule: ExtensionModule;
-declare const packagedModule: ExtensionModule, synthesizedManifest: import("@unbrained/pm-cli/sdk").ExtensionManifest;
+declare const { module: packagedModule, manifest: synthesizedManifest }: import("@unbrained/pm-cli/sdk").ExtensionPackage;
 export default packagedModule;
 export { pmExpectedError, isPmCliExpectedError };
 export { blueprint, derivedCapabilities, manifestMirror, synthesizedManifest, composedModule, demoProfile, };
