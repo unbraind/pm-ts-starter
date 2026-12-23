@@ -82,6 +82,8 @@ jobs:
           npm run build
           npm run build:test
       - name: Run quick shard
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/5 test/*.test.ts
   coverage-shard:
     needs:
@@ -124,6 +126,8 @@ jobs:
           npm run build
           npm run build:test
       - name: Collect coverage shard
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/coverage-gate.ts --shard ${{ matrix.shard }}/5 --output coverage/shard-${{ matrix.shard }}
       - name: Upload raw hits
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -199,6 +203,8 @@ jobs:
           fi
           echo "Committed dist/ matches a fresh build."
       - name: Non-coverage release gates
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm run typecheck && npm run lint && npm run duplication && npm run build && npm run docstring && npm run audit:prod && npm run pack:dry-run && npm run changelog:check && npm run verify:release-publish-attestation && npm run verify:release-changelog-date
       - name: Bunx smoke
         run: bunx --no-install tsc --version
@@ -304,6 +310,8 @@ jobs:
           ./node_modules/.bin/pm health --strict-exit --require-merge-drivers
       - name: Check documentation and tracker changes
         if: needs.changes.result == 'success' && needs.changes.outputs.code != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           npm run changelog:check
           node --test test/identity-audit.test.ts test/package-metadata.test.ts test/compatibility-floor.test.ts
