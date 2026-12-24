@@ -6,6 +6,10 @@
 
 - Authenticate CI release lookups and continue merged releases from their tag ([pm-ts-starter-ci-token-continuation](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-ci-token-continuation.toon))
 
+### Dependencies
+
+- Bump the dependencies group with 3 updates
+
 ## 2026.12.23 - 2026-12-23
 
 ### Dependencies
