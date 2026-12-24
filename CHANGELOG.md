@@ -1,14 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Dependencies
+
+- Bump the pm-toolchain group with 2 updates ([#311](https://github.com/unbraind/pm-ts-starter/pull/311))
+- Bump the dependencies group with 3 updates
+
 ## 2026.12.24 - 2026-12-24
 
 ### Fixed
 
 - Authenticate CI release lookups and continue merged releases from their tag ([pm-ts-starter-ci-token-continuation](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-ci-token-continuation.toon))
-
-### Dependencies
-
-- Bump the dependencies group with 3 updates
 
 ## 2026.12.23 - 2026-12-23
 
