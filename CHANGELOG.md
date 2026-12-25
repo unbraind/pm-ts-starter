@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2026.12.25 - 2026-12-25
 
 ### Dependencies
 
+- Bump the dependencies group with 3 updates ([#312](https://github.com/unbraind/pm-ts-starter/pull/312))
 - Bump the pm-toolchain group with 2 updates ([#311](https://github.com/unbraind/pm-ts-starter/pull/311))
-- Bump the dependencies group with 3 updates
 
 ## 2026.12.24 - 2026-12-24
 
