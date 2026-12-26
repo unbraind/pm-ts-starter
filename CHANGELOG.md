@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.26 - 2026-12-26
+
+### Dependencies
+
+- Bump the dependencies group across 1 directory with 3 updates ([#314](https://github.com/unbraind/pm-ts-starter/pull/314))
+
 ## 2026.12.25 - 2026-12-25
 
 ### Dependencies
