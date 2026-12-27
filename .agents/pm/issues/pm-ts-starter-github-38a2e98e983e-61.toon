@@ -6,12 +6,12 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#61","github_author:unbraind"
 created_at: "2026-08-12T01:36:06Z"
-updated_at: "2026-11-02T13:23:59.976Z"
+updated_at: "2026-12-27T11:08:32.750Z"
 closed_at: "2026-09-08T15:25:02Z"
 completed_at: "2026-09-08T15:25:02Z"
 author: pm-github
 acceptance_criteria: Regression fails before the correction and passes afterward; complete package gate passes; exact-head review and CI resolve before close
-release: v2026.09.09
+release: v2026.10.23
 comments[4]{created_at,author,text}:
   "2026-09-07T20:47:29.057Z","coderabbitai[bot]","<!-- This is an auto-generated issue plan by CodeRabbit -->\n<details>\n<summary>🔗 Related PRs</summary>\n\nunbraind/pm-ts-starter#39 - Adopt the full SDK authoring builder surface and fix a fabricated vector-store adapter contract [merged]\nunbraind/pm-ts-starter#43 - fix(output-format): decline the demo override so it stops reprinting the host envelope [merged]\n</details>\n\n---\n<details>\n<summary>📝 Issue Planner</summary>\n\n<sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>\n\n- [ ] <!-- {\"checkboxId\": \"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9\"} --> Create Plan\n</details>\n\n\n---\n<details>\n<summary> 🧪 Issue enrichment is currently in open beta.</summary>\n\n\nYou can configure auto-planning by selecting labels in the issue_enrichment configuration.\n\nTo disable automatic issue enrichment, add the following to your `.coderabbit.yaml`:\n```yaml\nissue_enrichment:\n  auto_enrich:\n    enabled: false\n```\n</details>\n\n💬 Have feedback or questions? Drop into our [discord](https://discord.gg/coderabbit)!\n\n<!-- pm-github:comment:5261056545 -->"
   "2026-09-07T21:01:43.181Z",codex-pm-ecosystem,"Imported from the real GitHub issue using pm-github runImport with atomic commit and native comment mapping. The existing regression assertions fail before the change and pass after it. Final local release:check passed using installed CLI/SDK 2026.9.7 and pm-changelog 2026.9.6. Final top-level test report: tests=191, pass=191, fail=0, skipped=0. ℹ all files                | 100.00 |   100.00 |  100.00 | . Coverage is the current reported scope; complete four-dimensional source certification and independent production/privacy/review gates remain open."
@@ -23,7 +23,7 @@ github_closed_at: "2026-09-08T15:25:02Z"
 github_created_at: "2026-08-12T01:36:06Z"
 github_link_only: false
 github_number: 61
-github_release: v2026.09.09
+github_release: v2026.10.23
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-09-08T15:25:02Z"

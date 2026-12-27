@@ -6,7 +6,7 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-ts-starter#160","github_author:unbraind"
 created_at: "2026-10-25T21:55:51Z"
-updated_at: "2026-11-08T11:18:40.656Z"
+updated_at: "2026-12-27T11:08:32.862Z"
 closed_at: "2026-10-26T08:23:11Z"
 completed_at: "2026-10-26T08:23:11Z"
 author: codex-agent
@@ -36,7 +36,7 @@ github_closed_at: "2026-10-26T08:23:11Z"
 github_created_at: "2026-10-25T21:55:51Z"
 github_link_only: false
 github_number: 160
-github_release: v2026.10.26
+github_release: ""
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-10-26T08:23:11Z"
