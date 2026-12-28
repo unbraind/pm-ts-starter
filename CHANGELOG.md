@@ -4,6 +4,11 @@
 
 ### Other
 
+- Adopt pm-cli 2026.11.24 host-aligned SDK behaviour ([pm-ts-starter-sdk-1122](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-sdk-1122.toon)) (recorded late, declared release v2026.11.24)
+- Adopt the released reusable Daily Release caller ([pm-ts-starter-release-caller-rollout](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/tasks/pm-ts-starter-release-caller-rollout.toon)) (recorded late, declared release v2026.11.17)
+- Finish the pm-github 2026.11.15 caller pin gates ([pm-ts-starter-pmgh-pin-1115](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/tasks/pm-ts-starter-pmgh-pin-1115.toon)) (recorded late, declared release v2026.11.17)
+- Preserve published dependencies in item-covered changelog windows ([pm-ts-starter-1m0w](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-1m0w.toon)) (recorded late, declared release v2026.11.24)
+- Use the unbrained commit identity ([pm-ts-starter-identity-unbrained](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-identity-unbrained.toon)) (recorded late, declared release v2026.11.19)
 - Tell pm which options a command needs ([pm-ts-starter-needed-options](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/tasks/pm-ts-starter-needed-options.toon))
 
 ### Dependencies

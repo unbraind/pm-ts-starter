@@ -19,7 +19,7 @@ search, history-compact) and a guided `ts-starter setup --interactive` onboardin
 ## Installation
 
 ```bash
-pm install github.com/unbraind/pm-ts-starter --global
+pm package install github.com/unbraind/pm-ts-starter --global
 ```
 
 ## Capabilities Demonstrated
@@ -129,7 +129,7 @@ package. The real CLI supplies the live `api` object when it calls `activate`.
 2. Edit `index.ts` — remove capabilities you don't need
 3. Update `manifest.json` name and capabilities
 4. `npm install && npm run build`
-5. `pm install ./path/to/dir --project`
+5. `pm package install ./path/to/dir --project`
 
 ## License
 
