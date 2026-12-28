@@ -78,7 +78,7 @@ export interface SdkContractMatrix {
 }
 /** Actionable input/tooling refusals, distinct from a valid matrix with API drift. */
 export declare class SdkContractRefusal extends Error {
-    /** Stable refusal discriminator. */
+    /** Which boundary refused: the input given, a missing SDK or compiler, a project with several SDK copies, or a refused isolation. */
     readonly code: "invalid_input" | "sdk_unavailable" | "compiler_unavailable" | "compiler_api_unavailable" | "unsupported_project_shape" | "isolation_refused";
     /** Safe retry guidance without raw tool output or machine paths. */
     readonly remedy: string;

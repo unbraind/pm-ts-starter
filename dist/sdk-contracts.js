@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 /** Actionable input/tooling refusals, distinct from a valid matrix with API drift. */
 export class SdkContractRefusal extends Error {
-    /** Stable refusal discriminator. */
+    /** Which boundary refused: the input given, a missing SDK or compiler, a project with several SDK copies, or a refused isolation. */
     code;
     /** Safe retry guidance without raw tool output or machine paths. */
     remedy;
