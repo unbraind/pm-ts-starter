@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Other
+
+- Tell pm which options a command needs ([pm-ts-starter-needed-options](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/tasks/pm-ts-starter-needed-options.toon))
+
+### Dependencies
+
+- Bump the pm-toolchain group with 3 updates ([#321](https://github.com/unbraind/pm-ts-starter/pull/321))
+
 ## 2026.12.28 - 2026-12-28
 
 ### Other

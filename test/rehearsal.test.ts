@@ -466,9 +466,10 @@ async function assertStartupSourceRefusal(t: TestContext, mode: "omitted" | "act
   const result = spawnSync(process.execPath, [...invocation, "--json"], { cwd: options.root, env, encoding: "utf8", timeout: testTimeout(30000) });
   assert.equal(result.status, 2, result.stderr);
   const error = JSON.parse(result.stderr);
-  assert.equal(error.code, mode === "omitted" ? "invalid_plan" : "unsafe_storage");
+  // pm itself refuses a missing option before the package runs.
+  assert.equal(error.code, mode === "omitted" ? "missing_required_option" : "unsafe_storage");
   assert.match(error.required, /--source/);
-  assert.match(error.required, /pm-cli#1568/);
+  if (mode === "active") assert.match(error.required, /pm-cli#1568/);
   assert.equal(existsSync(options.workDir), false);
   assert.doesNotMatch(result.stdout + result.stderr, /source_unchanged/);
   // Refused startup preserves caller schema, including deliberately absent files.
