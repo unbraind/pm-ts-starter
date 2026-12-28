@@ -93,15 +93,17 @@ test("Dependabot auto-merge hands off to GitHub without waiting for checks on th
   const { jobs } = workflow(".github/workflows/dependabot-auto-merge.yml");
   assert.deepEqual(Object.keys(jobs), ["enable-auto-merge"]);
   const { steps } = jobs["enable-auto-merge"];
-  assert.deepEqual(steps.map(step => step.run ?? step.uses?.split("@")[0]), [
+  const [scope, ...rest] = steps;
+  assert.match(scope.run ?? "", /gh pr merge --disable-auto "\$PR_URL"/, "a branch that is more than a version bump loses its merge request");
+  assert.deepEqual(rest.map(step => step.run ?? step.uses?.split("@")[0]), [
     "dependabot/fetch-metadata",
-    'gh pr merge --auto --squash "$PR_URL"',
+    'gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"',
   ]);
-  assert.equal(steps[1].if, [
+  assert.equal(rest[1].if?.replace(/\s+/g, " "), `steps.scope.outputs.bump == 'true' && ( ${[
     "steps.metadata.outputs.dependency-group == 'pm-toolchain'",
     "steps.metadata.outputs.update-type == 'version-update:semver-minor'",
     "steps.metadata.outputs.update-type == 'version-update:semver-patch'",
-  ].join(" || "), "the merge step must preserve the Dependabot eligibility rule");
+  ].join(" || ")})`, "the merge step must preserve the Dependabot eligibility rule");
 });
 
 test("the fleet Dependabot rollout specifies an explicit five-minute timeout ceiling", () => {
