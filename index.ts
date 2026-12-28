@@ -521,9 +521,9 @@ const schemaRehearsalCommand = defineCommand({
   failure_hints: ["Keep the plan unchanged when resuming; choose private scratch storage outside Git."],
   arguments: [],
   flags: [
-    { long: "--source", value_name: "tracker", value_type: "string", description: "Required source tracker; must neither equal nor contain the active caller tracker." },
-    { long: "--plan", value_name: "file", value_type: "string", description: "Version 1 JSON migration plan." },
-    { long: "--work-dir", value_name: "directory", value_type: "string", description: "Private non-Git directory, created once and reused for resume." },
+    { long: "--source", value_name: "tracker", value_type: "string", required: true, description: "Source tracker; must neither equal nor contain the active caller tracker." },
+    { long: "--plan", value_name: "file", value_type: "string", required: true, description: "Version 1 JSON migration plan." },
+    { long: "--work-dir", value_name: "directory", value_type: "string", required: true, description: "Private non-Git directory, created once and reused for resume." },
   ],
   async run(ctx) {
     try {
