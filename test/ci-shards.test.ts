@@ -21,7 +21,10 @@ test("quick and coverage matrices retain all files and unchanged deep gates",()=
   const manifest=JSON.parse(readFileSync("package.json","utf8"));
   assert.ok(manifest.scripts["release:check"].includes("npm run coverage"));
   const release=jobs["release-gate"].steps.find((s:{name:string})=>s.name==="Non-coverage release gates").run;
-  for(const command of manifest.scripts["release:check"].split(" && ").filter((s:string)=>s!=="npm run coverage")) assert.ok(release.includes(command),command);
+  const health="pm health --strict-exit --require-merge-drivers";
+  for(const command of manifest.scripts["release:check"].split(" && ").filter((s:string)=>s!=="npm run coverage"&&s!==health)) assert.ok(release.includes(command),command);
+  // The tracker health check is a step of its own in this job.
+  assert.ok(jobs["release-gate"].steps.some((s:{run?:string})=>s.run?.includes(`./node_modules/.bin/${health}`)),"release-gate checks the tracker health");
   assert.ok(!release.includes("npm run coverage"));
 });
 
