@@ -101,6 +101,7 @@ test("Dependabot auto-merge hands off to GitHub without waiting for checks on th
   ]);
   assert.equal(rest[1].if?.replace(/\s+/g, " "), `steps.scope.outputs.bump == 'true' && ( ${[
     "steps.metadata.outputs.dependency-group == 'pm-toolchain'",
+    "startsWith(steps.metadata.outputs.dependency-names, 'unbraind/pm-')",
     "steps.metadata.outputs.update-type == 'version-update:semver-minor'",
     "steps.metadata.outputs.update-type == 'version-update:semver-patch'",
   ].join(" || ")})`, "the merge step must preserve the Dependabot eligibility rule");

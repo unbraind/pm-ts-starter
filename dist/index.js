@@ -39,13 +39,13 @@ composeExtension, composeExtensionPackage, mergeExtensionBlueprints, deriveExten
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
 import * as readline from "node:readline/promises";
 import { generateBackendProject } from "./backend-project.js";
 import { createPmCliExpectedError } from "@unbrained/pm-cli/sdk";
 import { assertIndependentRehearsalSource, rehearseSchemaMigration, readRehearsalPlan, RehearsalRefusal } from "./rehearsal.js";
 export * from "./rehearsal.js";
 import { checkSdkContracts, parseSdkConsumerExamples, SdkContractRefusal } from "./sdk-contracts.js";
+import { spawnPm } from "./running-pm.js";
 export * from "./sdk-contracts.js";
 export * from "./backend.js";
 export * from "./backend-project.js";
@@ -261,7 +261,7 @@ function describePmReadFailure(error, limitBytes) {
  */
 export function runPm(pmRoot, args) {
     const maxBuffer = pmJsonMaxBuffer();
-    const result = spawnSync("pm", ["--path", pmRoot, ...args], {
+    const result = spawnPm(["--path", pmRoot, ...args], {
         encoding: "utf-8",
         maxBuffer,
     });

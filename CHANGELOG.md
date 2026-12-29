@@ -2,6 +2,10 @@
 
 ## 2026.12.29 - 2026-12-29
 
+### Fixed
+
+- The demos start the first pm on the PATH instead of the running one ([pm-ts-starter-running-pm](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-running-pm.toon))
+
 ### Other
 
 - Adopt pm-cli 2026.11.24 host-aligned SDK behaviour ([pm-ts-starter-sdk-1122](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-sdk-1122.toon)) (recorded late, declared release v2026.11.24)
