@@ -23,9 +23,11 @@ test("the installed package reads and writes with the running pm", { skip: proce
   mkdirSync(bin);
   writeFileSync(join(bin, "pm"), `#!/bin/sh\n: > '${used}'\nexit 1\n`);
   chmodSync(join(bin, "pm"), 0o755);
+  // A tracker that the caller selects with PM_PATH or PM_GLOBAL_PATH stays out of it.
+  const outside = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("PM_")));
   /** Run the pm of this package while another one comes first on the PATH. */
   const pm = (...args: string[]): string => {
-    const run = spawnSync(process.execPath, [CLI, ...args], { cwd: root, encoding: "utf8", env: { ...process.env, HOME: root, PATH: `${bin}${delimiter}${process.env.PATH}`, PM_AUTHOR: "fixture", PM_TELEMETRY_DISABLED: "1", PM_SENTRY_DISABLED: "1", GIT_CEILING_DIRECTORIES: tmpdir() } });
+    const run = spawnSync(process.execPath, [CLI, ...args], { cwd: root, encoding: "utf8", env: { ...outside, HOME: root, PATH: `${bin}${delimiter}${process.env.PATH}`, PM_AUTHOR: "fixture", PM_TELEMETRY_DISABLED: "1", PM_SENTRY_DISABLED: "1", GIT_CEILING_DIRECTORIES: tmpdir() } });
     assert.equal(run.status, 0, `${args.join(" ")}: ${run.stderr}${run.stdout}`);
     return run.stdout;
   };
