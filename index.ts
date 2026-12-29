@@ -88,7 +88,6 @@ import type {
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
 import * as readline from "node:readline/promises";
 
 import { generateBackendProject } from "./backend-project.ts";
@@ -96,6 +95,7 @@ import { createPmCliExpectedError } from "@unbrained/pm-cli/sdk";
 import { assertIndependentRehearsalSource, rehearseSchemaMigration, readRehearsalPlan, RehearsalRefusal } from "./rehearsal.ts";
 export * from "./rehearsal.ts";
 import { checkSdkContracts, parseSdkConsumerExamples, SdkContractRefusal } from "./sdk-contracts.ts";
+import { spawnPm } from "./running-pm.ts";
 export * from "./sdk-contracts.ts";
 export * from "./backend.ts";
 export * from "./backend-project.ts";
@@ -362,7 +362,7 @@ function describePmReadFailure(error: Error, limitBytes: number): string {
  */
 export function runPm(pmRoot: string, args: string[]): PmRunResult {
   const maxBuffer = pmJsonMaxBuffer();
-  const result = spawnSync("pm", ["--path", pmRoot, ...args], {
+  const result = spawnPm(["--path", pmRoot, ...args], {
     encoding: "utf-8",
     maxBuffer,
   });
