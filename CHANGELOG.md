@@ -2,17 +2,16 @@
 
 ## Unreleased
 
+### Dependencies
+
+- Bump the pm-toolchain group with 3 updates
+
+## 2026.12.29 - 2026-12-30
+
 ### Fixed
 
 - The daily issue sync fails with the pinned pm-github ([pm-ts-starter-sync-pin-2026-12-29](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-sync-pin-2026-12-29.toon))
 - The demos start the first pm on the PATH instead of the running one ([pm-ts-starter-running-pm](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-running-pm.toon))
-
-### Dependencies
-
-- Bump the pm-toolchain group with 3 updates
-- Bump the pm-toolchain group with 2 updates ([#326](https://github.com/unbraind/pm-ts-starter/pull/326))
-
-## 2026.12.29 - 2026-12-29
 
 ### Other
 
@@ -25,6 +24,7 @@
 
 ### Dependencies
 
+- Bump the pm-toolchain group with 2 updates ([#326](https://github.com/unbraind/pm-ts-starter/pull/326))
 - Bump the pm-toolchain group with 3 updates ([#321](https://github.com/unbraind/pm-ts-starter/pull/321))
 
 ## 2026.12.28 - 2026-12-28
