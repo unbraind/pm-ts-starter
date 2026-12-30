@@ -9,6 +9,7 @@
 
 ### Dependencies
 
+- Bump the pm-toolchain group with 3 updates
 - Bump the pm-toolchain group with 2 updates ([#326](https://github.com/unbraind/pm-ts-starter/pull/326))
 
 ## 2026.12.29 - 2026-12-29
