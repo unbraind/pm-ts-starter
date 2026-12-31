@@ -96,8 +96,10 @@ these surfaces:
 pm ts-starter plan-demo --id demo-release
 pm ts-starter context-demo --format markdown
 pm ts-starter search-demo --query login --limit 5
-pm ts-starter history-compact-demo --id demo-login   # always a dry run
+pm ts-starter history-compact-demo --id demo-login
 ```
+
+`history-compact-demo` is always a dry run.
 
 `plan-demo` and `context-demo` take `--depth brief|standard|deep`, and `context-demo` takes
 `--format markdown|toon|json`.
@@ -105,10 +107,10 @@ pm ts-starter history-compact-demo --id demo-login   # always a dry run
 ### Guided setup
 
 ```bash
-pm ts-starter setup   # prints a summary
+pm ts-starter setup
 ```
 
-`pm ts-starter setup --interactive` asks questions in a terminal. `--interactive` is skipped automatically when stdin is not a TTY, so the
+This prints a summary. `pm ts-starter setup --interactive` asks questions in a terminal. `--interactive` is skipped automatically when stdin is not a TTY, so the
 command is safe to run in CI and tests.
 
 ### Typed arguments, `failure_hints`, and expected errors
