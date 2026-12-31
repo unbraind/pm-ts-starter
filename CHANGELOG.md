@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Make the pm-ts-starter README runnable from a fresh project ([pm-ts-starter-readme-walk](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-readme-walk.toon))
+
 ## 2026.12.31 - 2026-12-31
 
 ### Closed

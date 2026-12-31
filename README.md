@@ -18,8 +18,25 @@ search, history-compact) and a guided `ts-starter setup --interactive` onboardin
 
 ## Installation
 
+To try the demos, open a new terminal (Bash or Zsh, on Windows Git Bash or WSL) in a folder outside any pm project and any
+Git repository, and use it for every shell block. The demo works as `agent-a`, so the first line drops your own pm settings
+in this terminal only.
+
 ```bash
-pm package install github.com/unbraind/pm-ts-starter --global
+unset PM_PATH PM_AUTHOR PM_TS_STARTER_VERBOSE
+mkdir pm-ts-starter-demo && cd pm-ts-starter-demo &&
+  pm init demo --author agent-a --defaults --agent-guidance skip &&
+  pm package install npm:pm-ts-starter --project
+```
+
+To repeat the guide, delete the `pm-ts-starter-demo` folder it made, open a new terminal and start again with this block.
+
+This block creates a task and a plan for the demos below.
+
+```bash
+pm create Task "Fix the login page" --id login
+pm create Plan "Release 1.0" --id release
+pm plan add-step demo-release --step-title "Write the notes"
 ```
 
 ## Capabilities Demonstrated
@@ -76,20 +93,22 @@ JSON, so an author can copy the wiring into a real extension that augments
 these surfaces:
 
 ```bash
-pm ts-starter plan-demo [--id <plan-id>] [--depth brief|standard|deep]
-pm ts-starter context-demo [--format markdown|toon|json] [--depth brief|standard|deep]
-pm ts-starter search-demo [--query <text>] [--limit <n>]
-pm ts-starter history-compact-demo --id <item-id>   # always --dry-run
+pm ts-starter plan-demo --id demo-release
+pm ts-starter context-demo --format markdown
+pm ts-starter search-demo --query login --limit 5
+pm ts-starter history-compact-demo --id demo-login   # always a dry run
 ```
+
+`plan-demo` and `context-demo` take `--depth brief|standard|deep`, and `context-demo` takes
+`--format markdown|toon|json`.
 
 ### Guided setup
 
 ```bash
-pm ts-starter setup              # prints a non-interactive summary
-pm ts-starter setup --interactive  # prompted onboarding wizard (TTY only)
+pm ts-starter setup   # prints a summary
 ```
 
-`--interactive` is skipped automatically when stdin is not a TTY, so the
+`pm ts-starter setup --interactive` asks questions in a terminal. `--interactive` is skipped automatically when stdin is not a TTY, so the
 command is safe to run in CI and tests.
 
 ### Typed arguments, `failure_hints`, and expected errors
@@ -171,7 +190,7 @@ older blunt `pm history-repair --all` remains available as a lower-level primiti
 Generate a deployable TypeScript extension with an SDK surface, a standalone CLI,
 and executable directory/remote receipt contracts:
 
-```sh
+```text
 pm ts-starter backend-project --target ./pm-my-backend --name pm-my-backend --json
 cd pm-my-backend
 npm install
@@ -253,7 +272,7 @@ separate gate. No versions or tracker records are changed by this command.
 Provision exact published SDKs independently (retain your registry integrity
 receipts), then pass their package roots:
 
-```sh
+```text
 npm install --prefix ./sdk-min --ignore-scripts --no-package-lock @unbrained/pm-cli@2026.10.17
 npm install --prefix ./sdk-current --ignore-scripts --no-package-lock @unbrained/pm-cli@2026.10.24
 # A classic-API compiler with Node ambient types beside it (TypeScript 7 has no Program API; see below).
