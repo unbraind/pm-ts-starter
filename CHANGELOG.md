@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 2026.12.31 - 2026-12-31
+
+### Closed
+
+- Closed: Daily gated issue sync is failing ([pm-ts-starter-github-38a2e98e983e-268](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/issues/pm-ts-starter-github-38a2e98e983e-268.toon)) (recorded late, declared release v2026.12.12)
 
 ### Dependencies
 
-- Bump the pm-toolchain group with 3 updates
+- Bump the pm-toolchain group with 3 updates ([#329](https://github.com/unbraind/pm-ts-starter/pull/329))
 
 ## 2026.12.29 - 2026-12-30
 
