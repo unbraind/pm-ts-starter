@@ -704,5 +704,6 @@ test("only a runner of GitHub gives each core a test file", () => {
   assert.equal(testConcurrency({ RUNNER_ENVIRONMENT: "github-hosted" }, 4), 4);
   for (const env of [{}, { RUNNER_ENVIRONMENT: "self-hosted" }, { PM_TEST_CONCURRENCY: "0" }, { PM_TEST_CONCURRENCY: "many" }]) assert.equal(testConcurrency(env, 4), 1);
   assert.equal(testConcurrency({ RUNNER_ENVIRONMENT: "github-hosted", PM_TEST_CONCURRENCY: "2" }, 4), 2);
+  assert.equal(testConcurrency({ PM_TEST_CONCURRENCY: "3" }, 4), 3);
   assert.ok(testConcurrency() > 0);
 });
