@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Other
+
+- Run a test file on each core of a GitHub runner, which halves the time of the full suite ([pm-ts-starter-parallel-tests](https://github.com/unbraind/pm-ts-starter/blob/main/.agents/pm/chores/pm-ts-starter-parallel-tests.toon))
+
 ## 2027.1.2 - 2027-01-02
 
 ### Dependencies

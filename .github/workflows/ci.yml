@@ -84,7 +84,7 @@ jobs:
       - name: Run quick shard
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/5 test/*.test.ts
+        run: node --test --test-concurrency=4 --test-shard=${{ matrix.shard }}/5 test/*.test.ts
   coverage-shard:
     needs:
       - changes
