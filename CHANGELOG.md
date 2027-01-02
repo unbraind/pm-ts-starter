@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027.1.2 - 2027-01-02
+
+### Dependencies
+
+- Bump jscpd ([#336](https://github.com/unbraind/pm-ts-starter/pull/336))
+
 ## 2027.1.1 - 2027-01-01
 
 ### Fixed
