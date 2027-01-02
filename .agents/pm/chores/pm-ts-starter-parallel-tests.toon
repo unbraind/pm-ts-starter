@@ -1,18 +1,22 @@
 id: pm-ts-starter-parallel-tests
-title: "Run a test file on each core of a GitHub runner, so the release check does not take over two hours"
+title: "Run a test file on each core of a GitHub runner, which halves the time of the full suite"
 description: "The coverage gate ran all test files one after the other, because a property test starts two compilers and the small host where agents work has four cores that others use too. A runner of GitHub has four cores for this job alone. The release check runs the suite with npm and with Bun, and on 2 January it took 137 minutes, in which nothing can be merged."
 type: Chore
-status: in_progress
+status: closed
 priority: 2
 tags[2]: ci,performance
 created_at: "2027-01-02T09:22:24.287Z"
-updated_at: "2027-01-02T09:22:29.441Z"
-assignee: claude-orchestrator
-claim_principal: claude-orchestrator
+updated_at: "2027-01-02T09:56:11.945Z"
+closed_at: "2027-01-02T09:56:11.925Z"
+completed_at: "2027-01-02T09:56:11.925Z"
 author: claude-orchestrator
 acceptance_criteria: On a runner of GitHub as many test files run as there are cores. Anywhere else it stays one. All tests and the coverage of 100 percent stay.
+resolution: "The coverage gate asks for the number of cores on a runner of GitHub, and takes one file anywhere else."
+expected_result: The same tests in less time.
+actual_result: Less than half of the time.
 files[3]{path,scope}:
   .github/workflows/ci.yml,project
   scripts/coverage-gate.ts,project
   test/coverage-gate.test.ts,project
+close_reason: "CI Deep on this branch: 25 instead of 57 minutes with npm on Node 26, 20 instead of 47 with Bun on Node 26, 26 instead of 64 with npm on Node 22. Every test passed, and the coverage is 100 percent."
 body: ""
