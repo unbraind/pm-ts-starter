@@ -21,7 +21,7 @@ import { delimiter, dirname, join } from "node:path";
 import test, { type TestContext } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { runCoverageGate, runScriptEntry } from "../scripts/coverage-gate.ts";
+import { runCoverageGate, runScriptEntry, testConcurrency } from "../scripts/coverage-gate.ts";
 import coverageJson from "../scripts/coverage-json-reporter.ts";
 
 /**
@@ -698,4 +698,11 @@ test("coverage JSON reporter escapes paths and excludes unrelated events", async
   const output: string[] = [];
   for await (const chunk of coverageJson(events())) output.push(chunk);
   assert.deepEqual(JSON.parse(output.join("")), [{summary: {files: [{path}]}}]);
+});
+
+test("only a runner of GitHub gives each core a test file", () => {
+  assert.equal(testConcurrency({ RUNNER_ENVIRONMENT: "github-hosted" }, 4), 4);
+  for (const env of [{}, { RUNNER_ENVIRONMENT: "self-hosted" }, { PM_TEST_CONCURRENCY: "0" }, { PM_TEST_CONCURRENCY: "many" }]) assert.equal(testConcurrency(env, 4), 1);
+  assert.equal(testConcurrency({ RUNNER_ENVIRONMENT: "github-hosted", PM_TEST_CONCURRENCY: "2" }, 4), 2);
+  assert.ok(testConcurrency() > 0);
 });

@@ -37,6 +37,7 @@ import { createHash } from "node:crypto";
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -97,6 +98,16 @@ interface CommandInvocation {
   readonly executable: string;
   readonly args: readonly string[];
   readonly shell?: boolean;
+}
+
+/**
+ * How many test files run at the same time. A runner of GitHub does nothing else, so each core gets a file. Anywhere else
+ * it is one, because a property test alone starts two compilers. PM_TEST_CONCURRENCY sets another number.
+ */
+export function testConcurrency(env: NodeJS.ProcessEnv = process.env, cores: number = availableParallelism()): number {
+  const asked = Number(env.PM_TEST_CONCURRENCY);
+  if (Number.isInteger(asked) && asked > 0) return asked;
+  return env.RUNNER_ENVIRONMENT === "github-hosted" ? cores : 1;
 }
 
 /** Injectable process and filesystem boundaries used by deterministic tests. */
@@ -363,8 +374,7 @@ export function runCoverageGate(
     [
       ...runner.args,
       "--test",
-      // A property test owns up to two compiler workers; avoid overlapping files.
-      "--test-concurrency=1",
+      `--test-concurrency=${testConcurrency()}`,
       "--experimental-test-coverage",
       ...(runtime.shard ? [`--test-shard=${runtime.shard}`] : []),
       // Scope the report to exactly the files the presence check requires.
